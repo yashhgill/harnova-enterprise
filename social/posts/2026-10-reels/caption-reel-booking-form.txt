@@ -1,0 +1,20 @@
+14 fields to book 1 haircut and your customer still quit at field 6 ✂️
+
+it's 10:15pm and she wants a trim on Saturday. she taps Book Now on your site and gets a form: full name, email, confirm email, phone, address, postcode, date of birth, gender, how did you hear about us, preferred stylist, and a password for an account she'll never open again. somewhere around postcode she's back on Instagram, sending a DM to the salon down the road.
+
+none of those fields felt wrong when you added them. each one was useful to someone, once. together they turn a 20-second booking into a job application.
+
+before you touch the design:
+1. fill in your own form on your phone and time it. if it takes you over a minute, it's too long
+2. cut it down to what you need for them to show up: name, phone, service, slot
+3. let people book as a guest. nobody wants an account just to get a trim
+4. show the price and the open slots before the form, not after it
+5. anything else you want to know, ask after they've booked
+
+every field you delete is 1 less reason to leave.
+
+if your bookings still live in DMs and a form nobody finishes, we build booking systems for RM6,000 to RM15,000, usually in 3 to 6 weeks. harnova.my
+
+count the fields on yours and comment the number 👇
+
+#smallbusiness #smallbusinessowner #salon #entrepreneur #harnova

@@ -1,0 +1,190 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="nova.css">
+<style>
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0D0D12; }
+.v { position: absolute; inset: 0; }
+.scene { position: absolute; inset: 0; opacity: 0; overflow: hidden; }
+@keyframes up { from { transform: translateY(110%) } to { transform: translateY(0) } }
+@keyframes rise { from { opacity: 0; transform: translateY(80px) } to { opacity: 1; transform: none } }
+@keyframes pop { 0% { opacity: 0; transform: scale(.6) } 70% { opacity: 1; transform: scale(1.06) } 100% { opacity: 1; transform: scale(1) } }
+@keyframes msg { from { opacity: 0; transform: translateY(40px) scale(.96) } to { opacity: 1; transform: none } }
+@keyframes drift { from { transform: translate(-60px, 40px) scale(1) } to { transform: translate(60px, -40px) scale(1.1) } }
+@keyframes dots { 0%,100% { opacity: .25 } 50% { opacity: 1 } }
+.ln { display: block; overflow: hidden; padding-bottom: .1em; margin-bottom: -.1em; }
+.ln > span { display: inline-block; transform: translateY(110%); animation: up .8s cubic-bezier(.22,1,.36,1) both; }
+.light { animation: drift 18s linear both; }
+.lbl { position: absolute; left: 84px; font-family: 'JetBrains Mono'; font-size: 30px; letter-spacing: .14em; }
+
+/* phone + chat */
+.phone { position: absolute; left: 50%; margin-left: -260px; width: 520px; height: 1000px; border-radius: 74px; background: #0D0D12; padding: 22px; box-shadow: 0 0 0 4px #2A2A35, 0 80px 140px -40px rgba(0,0,0,.8); }
+.phone .scr { position: relative; width: 476px; height: 956px; border-radius: 54px; background: #ECE5DA; overflow: hidden; font-family: 'Inter Tight'; }
+.phone .notch { position: absolute; left: 50%; top: 14px; width: 130px; height: 36px; margin-left: -65px; border-radius: 20px; background: #0D0D12; z-index: 5; }
+.phone .head { height: 150px; padding: 72px 26px 0; display: flex; align-items: center; gap: 16px; background: #1F2C33; color: #fff; }
+.phone .head i { width: 54px; height: 54px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #F7A8C4, #D94F86); flex-shrink: 0; }
+.phone .head b { font-size: 26px; display: block; }
+.phone .head small { font-size: 19px; color: rgba(255,255,255,.6); }
+.chat { padding: 26px 22px; display: flex; flex-direction: column; gap: 16px; }
+.b { max-width: 360px; padding: 16px 20px 12px; border-radius: 22px; font-size: 25px; line-height: 1.3; color: #111B21; box-shadow: 0 2px 2px rgba(0,0,0,.06); opacity: 0; animation: msg .45s cubic-bezier(.22,1,.36,1) both; }
+.b em { display: block; text-align: right; font-style: normal; font-size: 17px; color: rgba(17,27,33,.45); margin-top: 6px; }
+.b.in { background: #fff; align-self: flex-start; border-top-left-radius: 6px; }
+.b.out { background: #D9FDD3; align-self: flex-end; border-top-right-radius: 6px; }
+.b.bot { border: 3px solid #6D4AFF; }
+.b.bot strong { display: block; font-size: 17px; letter-spacing: .08em; color: #6D4AFF; margin-bottom: 4px; }
+.day { align-self: center; padding: 8px 18px; border-radius: 12px; background: rgba(255,255,255,.8); font-size: 18px; font-weight: 600; color: #54656F; opacity: 0; animation: msg .4s both; }
+.typing { align-self: flex-start; padding: 18px 24px; border-radius: 22px; background: #fff; font-size: 30px; letter-spacing: 4px; opacity: 0; }
+.typing span { animation: dots 1s infinite; }
+.tag { position: absolute; display: inline-flex; align-items: center; padding: 18px 30px; border-radius: 99px; background: #FF3D8B; color: #fff; font-size: 38px; font-weight: 700; letter-spacing: -.01em; box-shadow: 0 20px 50px -20px rgba(255,61,139,.7); opacity: 0; animation: pop .45s cubic-bezier(.22,1,.36,1) both; z-index: 6; }
+.tag.good { background: #6D4AFF; box-shadow: 0 20px 50px -20px rgba(109,74,255,.8); }
+.step { display: flex; gap: 28px; align-items: center; font-size: 50px; font-weight: 600; letter-spacing: -.02em; opacity: 0; animation: rise .55s cubic-bezier(.22,1,.36,1) both; }
+.step span { flex-shrink: 0; width: 84px; height: 84px; border-radius: 50%; background: #0D0D12; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 40px; }
+.step small { display: block; font-size: 34px; font-weight: 500; color: var(--muted); margin-top: 6px; letter-spacing: -.01em; }
+
+/* booking form */
+.phone .head.site { background: #fff; color: #0D0D12; border-bottom: 2px solid #E6E3DC; height: 140px; padding-top: 66px; }
+.phone .head.site i { background: radial-gradient(circle at 35% 35%, #9DD6C7, #2F8F7A); }
+.phone .head.site small { color: #8A8A96; }
+.scr.form { background: #FAFAF8; }
+.prog { margin: 20px 24px 6px; height: 10px; border-radius: 6px; background: #E6E3DC; overflow: hidden; }
+.prog i { display: block; height: 100%; width: 0; border-radius: 6px; background: #0D0D12; animation: grow 1.6s steps(6) both; }
+@keyframes grow { to { width: 43% } }
+.progt { margin: 0 24px 10px; font-size: 17px; font-weight: 600; color: #8A8A96; letter-spacing: .02em; }
+.fields { padding: 0 24px; display: flex; flex-direction: column; gap: 12px; }
+.f { opacity: 0; animation: msg .35s cubic-bezier(.22,1,.36,1) both; }
+.f label { display: block; font-size: 16px; font-weight: 600; color: #62626F; margin-bottom: 4px; }
+.f div { height: 46px; border-radius: 12px; border: 2px solid #E0DDD5; background: #fff; padding: 0 14px; display: flex; align-items: center; font-size: 20px; color: #111; }
+.f.cur div { border-color: #FF3D8B; box-shadow: 0 0 0 4px rgba(255,61,139,.15); }
+.f.cur div::after { content: ''; width: 2px; height: 24px; background: #FF3D8B; animation: dots 1s infinite; }
+.f.fade { opacity: .35 !important; }
+.f.big div { height: 84px; font-size: 28px; }
+.f.big label { font-size: 21px; margin-bottom: 8px; }
+.f.big .slots span { padding: 18px 16px; font-size: 24px; }
+.slots { display: flex; gap: 10px; flex-wrap: wrap; }
+.slots span { padding: 12px 16px; border-radius: 12px; border: 2px solid #E0DDD5; background: #fff; font-size: 20px; font-weight: 600; }
+.slots span.on { background: #0D0D12; color: #fff; border-color: #0D0D12; }
+.btn { margin: 48px 24px 0; height: 92px; border-radius: 99px; background: #0D0D12; color: #fff; font-size: 26px; font-weight: 700; display: flex; align-items: center; justify-content: center; opacity: 0; animation: msg .4s both; }
+.btn.gone { background: #CFCBC2; }
+</style></head>
+<body><div class="v">
+
+<!-- A: hook 0-3.4s (fully visible on frame 0) -->
+<section class="scene dark" data-in="0" data-out="3.4">
+  <div class="light" style="width:1100px;height:1100px;left:-200px;top:900px;opacity:.55"></div>
+  <h1 style="position:absolute;left:84px;top:300px;font-size:124px;font-weight:600;letter-spacing:-.05em;line-height:.98;color:#fff">
+    <span class="ln"><span style="animation:none;transform:none">14 fields</span></span>
+    <span class="ln"><span style="animation:none;transform:none">to book</span></span>
+    <span class="ln"><span style="animation:none;transform:none">1 haircut.</span></span>
+  </h1>
+  <h2 style="position:absolute;left:84px;top:740px;font-size:104px;font-weight:600;letter-spacing:-.045em;line-height:1;color:#fff;max-width:920px">
+    <span class="ln"><span style="animation:none;transform:none">She quit at</span></span>
+    <span class="ln" style="padding-bottom:.18em"><span style="animation:none;transform:none" class="serif nova">field 6.</span></span>
+  </h2>
+  <div style="position:absolute;left:84px;right:84px;top:1150px;display:flex;justify-content:center;gap:50px;align-items:center">
+    <div style="width:340px;padding:40px 0;border-radius:40px;background:#1E1E27;border:3px solid #2A2A35;text-align:center">
+      <div style="font-family:'JetBrains Mono';font-size:26px;letter-spacing:.14em;color:rgba(255,255,255,.5)">YOUR FORM</div>
+      <div style="font-size:96px;font-weight:700;letter-spacing:-.04em;color:#fff;margin-top:6px">14</div>
+    </div>
+    <div style="font-size:80px;color:rgba(255,255,255,.4)">&rarr;</div>
+    <div style="width:340px;padding:40px 0;border-radius:40px;background:#FF3D8B;text-align:center">
+      <div style="font-family:'JetBrains Mono';font-size:26px;letter-spacing:.14em;color:rgba(255,255,255,.75)">HER PATIENCE</div>
+      <div style="font-size:96px;font-weight:700;letter-spacing:-.04em;color:#fff;margin-top:6px">6</div>
+    </div>
+  </div>
+  <p style="position:absolute;left:0;right:0;top:1560px;text-align:center;font-size:44px;color:rgba(255,255,255,.7);animation: rise .5s 2s cubic-bezier(.22,1,.36,1) both">It&rsquo;s a trim, not a job application.</p>
+</section>
+
+<!-- B: the long form 3.2-7.6s -->
+<section class="scene dark" data-in="3.2" data-out="7.6">
+  <div class="light" style="width:1100px;height:1100px;left:-300px;top:300px;opacity:.6"></div>
+  <div class="lbl" style="top:150px;color:rgba(255,255,255,.55)">YOUR BOOKING FORM, 10:15PM</div>
+  <div class="phone" style="top:260px">
+    <div class="scr form">
+      <div class="notch"></div>
+      <div class="head site"><i></i><div><b>Fringe Studio</b><small>Book an appointment</small></div></div>
+      <div class="prog"><i style="animation-delay:3.5s"></i></div>
+      <div class="progt">STEP 1 OF 3 &middot; FIELD 6 OF 14</div>
+      <div class="fields">
+        <div class="f" style="animation-delay:3.5s"><label>Full name *</label><div>Aina Rahman</div></div>
+        <div class="f" style="animation-delay:3.75s"><label>Email *</label><div>aina.r@gmail.com</div></div>
+        <div class="f" style="animation-delay:4.0s"><label>Confirm email *</label><div>aina.r@gmail.com</div></div>
+        <div class="f" style="animation-delay:4.25s"><label>Phone *</label><div>012-345 6789</div></div>
+        <div class="f" style="animation-delay:4.5s"><label>Home address *</label><div>No. 12, Jalan Mawar 3</div></div>
+        <div class="f cur" style="animation-delay:4.75s"><label>Postcode *</label><div></div></div>
+        <div class="f fade" style="animation-delay:4.9s"><label>Date of birth *</label><div></div></div>
+        <div class="f fade" style="animation-delay:5.0s"><label>Gender *</label><div></div></div>
+        <div class="f fade" style="animation-delay:5.1s"><label>How did you hear about us? *</label><div></div></div>
+        <div class="f fade" style="animation-delay:5.2s"><label>Create a password *</label><div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="tag" style="right:24px;top:900px;animation-delay:5.0s">field 6 of 14</div>
+  <div class="tag" style="left:24px;top:1120px;animation-delay:5.8s">tab closed</div>
+  <h2 style="position:absolute;left:84px;right:84px;top:1360px;font-size:84px;font-weight:600;letter-spacing:-.045em;line-height:1;color:#fff;text-align:center">
+    <span class="ln"><span style="animation-delay:6.3s">She didn&rsquo;t leave over price.</span></span>
+    <span class="ln" style="padding-bottom:.2em"><span style="animation-delay:6.5s" class="serif nova">She left at postcode.</span></span>
+  </h2>
+</section>
+
+<!-- C: short form 7.4-11.8s -->
+<section class="scene paper" data-in="7.4" data-out="11.8">
+  <div class="grid-bg" style="opacity:.8"></div>
+  <div class="light" style="width:1200px;height:1200px;right:-420px;bottom:-200px"></div>
+  <div class="lbl" style="top:150px;color:var(--muted)">SAME BOOKING, 4 FIELDS</div>
+  <div class="phone" style="top:260px">
+    <div class="scr form">
+      <div class="notch"></div>
+      <div class="head site"><i></i><div><b>Fringe Studio</b><small>Book an appointment</small></div></div>
+      <div class="fields" style="margin-top:40px;gap:36px">
+        <div class="f big" style="animation-delay:7.7s"><label>Service</label><div>Trim &middot; 45 min &middot; RM35</div></div>
+        <div class="f big" style="animation-delay:8.0s"><label>Saturday slot</label>
+          <div class="slots" style="border:0;background:none;padding:0;height:auto"><span>10:00</span><span class="on">11:30</span><span>2:00</span><span>4:30</span></div></div>
+        <div class="f big" style="animation-delay:8.4s"><label>Name</label><div>Aina</div></div>
+        <div class="f big" style="animation-delay:8.8s"><label>Phone</label><div>012-345 6789</div></div>
+      </div>
+      <div class="btn" style="animation-delay:9.2s">Book 11:30 Saturday</div>
+      <p style="margin:18px 24px 0;text-align:center;font-size:19px;color:#8A8A96;opacity:0;animation:msg .4s 9.3s both">No account needed</p>
+    </div>
+  </div>
+  <div class="tag good" style="right:24px;top:380px;animation-delay:8.1s">price shown first</div>
+  <div class="tag good" style="right:24px;top:1225px;animation-delay:9.6s">booked in 20 seconds</div>
+  <h2 style="position:absolute;left:84px;right:84px;top:1370px;font-size:84px;font-weight:600;letter-spacing:-.045em;line-height:1;text-align:center">
+    <span class="ln"><span style="animation-delay:10.2s">Everything else</span></span>
+    <span class="ln" style="padding-bottom:.22em"><span style="animation-delay:10.4s" class="serif nova">can wait till Saturday.</span></span>
+  </h2>
+</section>
+
+<!-- D: fix 11.6-15s -->
+<section class="scene paper" data-in="11.6" data-out="15">
+  <div class="grid-bg" style="opacity:.8"></div>
+  <div class="light" style="width:1200px;height:1200px;left:-420px;bottom:-200px"></div>
+  <h2 style="position:absolute;left:84px;top:240px;font-size:112px;font-weight:600;letter-spacing:-.05em;line-height:.98">
+    <span class="ln"><span style="animation-delay:11.9s">Fix it</span></span>
+    <span class="ln" style="padding-bottom:.18em"><span style="animation-delay:12.05s" class="serif nova">tonight.</span></span>
+  </h2>
+  <div style="position:absolute;left:84px;right:84px;top:640px;display:flex;flex-direction:column;gap:80px">
+    <div class="step" style="animation-delay:12.3s"><span>1</span><div>Time your own form<small>on your phone, start to finish</small></div></div>
+    <div class="step" style="animation-delay:12.8s"><span>2</span><div>Keep 4 fields<small>name, phone, service, slot</small></div></div>
+    <div class="step" style="animation-delay:13.3s"><span>3</span><div>Let guests book<small>no account, no password</small></div></div>
+    <div class="step" style="animation-delay:13.8s"><span>4</span><div>Price and slots first<small>before a single box</small></div></div>
+  </div>
+</section>
+
+<!-- E: CTA 15-18s -->
+<section class="scene paper" data-in="14.8" data-out="99">
+  <div class="grid-bg" style="opacity:.7"></div>
+  <div class="light" style="width:1300px;height:1300px;left:-120px;top:420px"></div>
+  <h2 style="position:absolute;left:84px;top:480px;font-size:140px;font-weight:600;letter-spacing:-.05em;line-height:.96">
+    <span class="ln"><span style="animation-delay:15.1s">Fewer boxes.</span></span>
+    <span class="ln"><span style="animation-delay:15.25s" class="serif nova">More</span></span>
+    <span class="ln" style="padding-bottom:.18em"><span style="animation-delay:15.4s" class="serif nova">bookings.</span></span>
+  </h2>
+  <div style="position:absolute;left:84px;top:1130px;display:flex;flex-direction:column;gap:32px;animation: rise .7s 15.8s cubic-bezier(.22,1,.36,1) both">
+    <span style="align-self:flex-start;padding:30px 52px;border-radius:99px;background:#0D0D12;color:#fff;font-size:46px;font-weight:600">Comment your field count</span>
+    <span style="font-size:40px;font-weight:600">Booking systems<br>RM6,000&ndash;15,000 &middot; harnova.my</span>
+  </div>
+  <div class="brand" style="position:absolute;left:84px;bottom:150px;font-size:40px">
+    <svg width="56" height="56" viewBox="0 0 40 40"><defs><linearGradient id="a" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FF3D8B"/><stop offset=".48" stop-color="#6D4AFF"/><stop offset="1" stop-color="#22B8E6"/></linearGradient></defs><path d="M20 1 C21.8 12.5 27.5 18.2 39 20 C27.5 21.8 21.8 27.5 20 39 C18.2 27.5 12.5 21.8 1 20 C12.5 18.2 18.2 12.5 20 1 Z" fill="url(#a)"/><circle cx="20" cy="20" r="2.6" fill="#fff"/></svg>
+    HARNOVA
+  </div>
+</section>
+
+</div></body></html>
