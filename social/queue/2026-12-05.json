@@ -1,0 +1,9 @@
+{
+  "approved": false,
+  "type": "image",
+  "media": [
+    "social/2026-12-05-tip-free-tier-asleep/1.jpg"
+  ],
+  "caption": "7 days with 0 visitors and your free database is already asleep 😴\n\nyou built the whole thing on free plans. it worked on Monday when you showed your supervisor. then nobody opened it for a week, and on demo morning the login spins, the dashboard's blank and 3 lecturers are watching you hit refresh. your code's fine. the database just paused, because a lot of free plans pause projects that go quiet for about a week. there was probably an email about it. you didn't open that either.\n\nfree plans are great. they just come with fine print.\n\nthe night before your demo or launch:\n1. open your database dashboard and check it says active, not paused\n2. load the site yourself 10 minutes before. idle free servers can take 30 seconds or more to wake up\n3. find out when your cloud credits end and put that date in your calendar\n4. check storage and bandwidth. at the limit, uploads usually fail without telling anyone\n5. screen-record it working, in case the venue wifi has other plans\n\nonce real customers depend on it, pay for a plan that stays awake.\n\nif your project needs a proper live URL for demo day, our cloud deployment help is RM300 to RM600. we set it up with you, so you can explain every part of it in your viva. harnova.my\n\nsave this for demo week 👇\n\n#computerscience #webdevelopment #finalyearproject #startup #harnova",
+  "slug": "tip-free-tier-asleep"
+}

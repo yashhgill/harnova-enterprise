@@ -553,3 +553,25 @@ if your bookings still go through DMs, a booking system like this is RM6,000 to 
 share this with someone who has an expo coming up 👇
 
 #smallbusiness #eventplanning #marketing #entrepreneur #harnova
+
+## 5 Dec: Tip, 7 days with 0 visitors and your free database is already asleep (day43-tip-free-tier-asleep.png)
+7 days with 0 visitors and your free database is already asleep 😴
+
+you built the whole thing on free plans. it worked on Monday when you showed your supervisor. then nobody opened it for a week, and on demo morning the login spins, the dashboard's blank and 3 lecturers are watching you hit refresh. your code's fine. the database just paused, because a lot of free plans pause projects that go quiet for about a week. there was probably an email about it. you didn't open that either.
+
+free plans are great. they just come with fine print.
+
+the night before your demo or launch:
+1. open your database dashboard and check it says active, not paused
+2. load the site yourself 10 minutes before. idle free servers can take 30 seconds or more to wake up
+3. find out when your cloud credits end and put that date in your calendar
+4. check storage and bandwidth. at the limit, uploads usually fail without telling anyone
+5. screen-record it working, in case the venue wifi has other plans
+
+once real customers depend on it, pay for a plan that stays awake.
+
+if your project needs a proper live URL for demo day, our cloud deployment help is RM300 to RM600. we set it up with you, so you can explain every part of it in your viva. harnova.my
+
+save this for demo week 👇
+
+#computerscience #webdevelopment #finalyearproject #startup #harnova
