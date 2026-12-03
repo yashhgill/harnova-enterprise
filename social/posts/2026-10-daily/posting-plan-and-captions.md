@@ -575,3 +575,20 @@ if your project needs a proper live URL for demo day, our cloud deployment help 
 save this for demo week 👇
 
 #computerscience #webdevelopment #finalyearproject #startup #harnova
+
+## 6 Dec: Showcase, 3 projects on your resume and you still can't explain 1 (day44-showcase-pathforward-interview.png)
+3 projects on your resume and you still can't explain 1 🎤
+
+the interviewer scrolls down, stops, and says "walk me through this inventory system". you smile. you built the login page and 2 of the forms. the database, the API and the part that actually counts the stock were Hafiz's, and he did them at 3am in week 11.
+
+then come the follow-ups. why MySQL. what happens when 2 people edit the same item at once. you say it's what the lecturer used. silence. long enough to hear the aircond.
+
+you didn't lie on your resume. you just never practised talking about it out loud, with someone pushing back on every answer.
+
+we built PathForward with our UTeM team for the Huawei ICT Competition, and this is the part we cared about most. it runs 5-question mock interviews built from your own projects, spoken or typed. so the awkward follow-ups show up in your bedroom first, not in the real interview. Path, the coach, remembers your last score. and the resume it writes has 0 invented facts, which means every line is one you can defend.
+
+it's linked on harnova.my.
+
+share this with the friend who has an interview this month 👇
+
+#csstudent #computerscience #interviewtips #techcareers #harnova

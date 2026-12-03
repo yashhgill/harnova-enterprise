@@ -1,0 +1,9 @@
+{
+  "approved": false,
+  "type": "image",
+  "media": [
+    "social/2026-12-06-showcase-pathforward-interview/1.jpg"
+  ],
+  "caption": "3 projects on your resume and you still can't explain 1 🎤\n\nthe interviewer scrolls down, stops, and says \"walk me through this inventory system\". you smile. you built the login page and 2 of the forms. the database, the API and the part that actually counts the stock were Hafiz's, and he did them at 3am in week 11.\n\nthen come the follow-ups. why MySQL. what happens when 2 people edit the same item at once. you say it's what the lecturer used. silence. long enough to hear the aircond.\n\nyou didn't lie on your resume. you just never practised talking about it out loud, with someone pushing back on every answer.\n\nwe built PathForward with our UTeM team for the Huawei ICT Competition, and this is the part we cared about most. it runs 5-question mock interviews built from your own projects, spoken or typed. so the awkward follow-ups show up in your bedroom first, not in the real interview. Path, the coach, remembers your last score. and the resume it writes has 0 invented facts, which means every line is one you can defend.\n\nit's linked on harnova.my.\n\nshare this with the friend who has an interview this month 👇\n\n#csstudent #computerscience #interviewtips #techcareers #harnova",
+  "slug": "showcase-pathforward-interview"
+}
