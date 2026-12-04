@@ -1561,4 +1561,47 @@ h2 .serif { font-size: 1.07em; letter-spacing: -.015em; }
     <div class="foot"><div class="brand"><svg class="star" viewBox="0 0 40 40"><defs><linearGradient id="a42" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FF3D8B"/><stop offset=".48" stop-color="#6D4AFF"/><stop offset="1" stop-color="#22B8E6"/></linearGradient></defs><path d="M20 1 C21.8 12.5 27.5 18.2 39 20 C27.5 21.8 21.8 27.5 20 39 C18.2 27.5 12.5 21.8 1 20 C12.5 18.2 18.2 12.5 20 1 Z" fill="url(#a42)"/></svg>HARNOVA</div><span class="muted">share with a friend who has an interview</span></div>
   </div>
 </section>
+<!-- M: 7 jobs, every box on the org chart is you -->
+<style>
+.oc { flex-shrink: 0; margin-top: 60px; position: relative; }
+.oc .ceo { position: relative; width: 470px; margin: 0 auto; background: #0D0D12; color: #fff; border-radius: 28px; padding: 22px 30px 24px; text-align: center; overflow: hidden; }
+.oc .ceo::after { content: ""; position: absolute; width: 360px; height: 360px; left: 50%; margin-left: -180px; top: -230px; border-radius: 50%; filter: blur(70px); background: conic-gradient(from 210deg, rgba(255,61,139,.55), rgba(124,92,255,.6), rgba(34,184,230,.45), rgba(255,61,139,.55)); }
+.oc .ceo * { position: relative; z-index: 1; }
+.oc .rl { font-family: 'Unbounded'; font-weight: 700; font-size: 18px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.oc .ceo .rl { color: rgba(255,255,255,.6); }
+.oc .y { font-size: 54px; font-weight: 650; letter-spacing: -.035em; line-height: 1.05; margin-top: 6px; }
+.oc .ceo .y em { font-family: 'Instrument Serif'; font-style: italic; font-weight: 400; }
+.oc .ln { position: relative; height: 56px; }
+.oc .ln::before { content: ""; position: absolute; left: 50%; top: 0; height: 28px; border-left: 3px solid #0D0D12; }
+.oc .ln::after { content: ""; position: absolute; left: 16.6%; right: 16.6%; top: 28px; height: 28px; border: 3px solid #0D0D12; border-bottom: 0; border-radius: 14px 14px 0 0; }
+.oc .ln i { position: absolute; left: 50%; top: 28px; height: 28px; border-left: 3px solid #0D0D12; }
+.oc .g { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.oc .c { background: #fff; border-radius: 24px; padding: 20px 22px 22px; box-shadow: 0 14px 36px -22px rgba(13,13,18,.45); }
+.oc .c .y { font-size: 46px; }
+.oc .c small { display: block; font-size: 24px; line-height: 1.2; color: var(--muted); margin-top: 6px; font-weight: 500; }
+.oc .c.hot { background: #FFF0F6; box-shadow: 0 0 0 3px #FF3D8B inset, 0 14px 36px -22px rgba(13,13,18,.45); }
+.oc .c.hot small { color: #E3307A; font-weight: 600; }
+</style>
+<section class="slide paper" id="d43">
+  <div class="grid-bg" style="opacity:.5"></div>
+  <div class="light" style="width:950px;height:950px;right:-420px;top:-460px;opacity:.6"></div>
+  <div class="pad">
+    <div class="muted" style="font-size:30px;font-weight:600">small business owners, be honest</div>
+    <h2 style="font-size:80px;margin-top:16px">7 jobs in your business<br>and you’re still<br><span class="serif nova">doing all 7.</span></h2>
+    <div class="oc">
+      <div class="ceo"><div class="rl">owner · CEO</div><div class="y"><em>you</em> ✦</div></div>
+      <div class="ln"><i></i></div>
+      <div class="g">
+        <div class="c"><div class="rl">sales</div><div class="y">you</div><small>at the counter from 9am</small></div>
+        <div class="c"><div class="rl">marketing</div><div class="y">you</div><small>posting reels at 1am</small></div>
+        <div class="c"><div class="rl">enquiries</div><div class="y">you</div><small>on WhatsApp till midnight</small></div>
+        <div class="c"><div class="rl">accounts</div><div class="y">you</div><small>a calculator and a prayer</small></div>
+        <div class="c"><div class="rl">delivery</div><div class="y">you</div><small>in your own car</small></div>
+        <div class="c hot"><div class="rl">IT support</div><div class="y">you</div><small>your nephew left you on read</small></div>
+      </div>
+    </div>
+    <div class="lc" style="margin-top:auto;margin-bottom:30px">you can’t hire 6 people yet.<br>you can hand off 1 job.<div class="stamp">START WITH 1.</div></div>
+    <div class="foot"><div class="brand"><svg class="star" viewBox="0 0 40 40"><defs><linearGradient id="a43" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FF3D8B"/><stop offset=".48" stop-color="#6D4AFF"/><stop offset="1" stop-color="#22B8E6"/></linearGradient></defs><path d="M20 1 C21.8 12.5 27.5 18.2 39 20 C27.5 21.8 21.8 27.5 20 39 C18.2 27.5 12.5 21.8 1 20 C12.5 18.2 18.2 12.5 20 1 Z" fill="url(#a43)"/></svg>HARNOVA</div><span class="muted">how many boxes are you? 👇</span></div>
+  </div>
+</section>
 </body></html>
