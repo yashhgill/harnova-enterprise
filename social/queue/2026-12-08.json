@@ -1,0 +1,9 @@
+{
+  "approved": false,
+  "type": "reel",
+  "media": [
+    "social/2026-12-08-reel-double-pay/1.mp4"
+  ],
+  "caption": "3 taps on Pay and your customer still got charged 3 times 💸\n\nshe's on the train with 1 bar of signal, ordering a RM89 birthday cake for Saturday. she taps Pay and nothing happens. no spinner, no grey button, just the same screen staring back. so she taps again. and again. 40 seconds later her banking app buzzes 3 times and your inbox has 3 identical orders.\n\nnow you're refunding 2 of them by hand on a Sunday, and she's telling her friends your site took her money. the payment gateway did exactly what it was told. your button just never said \"got it\".\n\nthe fix is boring and takes an afternoon:\n1. disable the button the moment it's tapped\n2. swap the label to \"Processing\" with a spinner so they know it heard them\n3. create the order ID before payment and have the server ignore repeats of the same ID\n4. test it on slow 3G in your browser dev tools, not on office wifi\n5. send the confirmation from the server, not from the button\n\n1 tap, 1 order, 1 charge. that's the whole job.\n\nif you're building an online store and want checkout done properly, we build e-commerce stores with DuitNow and FPX for RM8,000 to RM20,000, usually in 4 to 6 weeks. harnova.my\n\ntap your own Pay button 3 times on slow 3G and comment what happened 👇\n\n#ecommerce #smallbusiness #webdevelopment #entrepreneur #harnova",
+  "slug": "reel-double-pay"
+}

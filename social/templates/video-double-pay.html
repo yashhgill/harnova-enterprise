@@ -1,0 +1,187 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="nova.css">
+<style>
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0D0D12; }
+.v { position: absolute; inset: 0; }
+.scene { position: absolute; inset: 0; opacity: 0; overflow: hidden; }
+@keyframes up { from { transform: translateY(110%) } to { transform: translateY(0) } }
+@keyframes rise { from { opacity: 0; transform: translateY(80px) } to { opacity: 1; transform: none } }
+@keyframes pop { 0% { opacity: 0; transform: scale(.6) } 70% { opacity: 1; transform: scale(1.06) } 100% { opacity: 1; transform: scale(1) } }
+@keyframes msg { from { opacity: 0; transform: translateY(40px) scale(.96) } to { opacity: 1; transform: none } }
+@keyframes drift { from { transform: translate(-60px, 40px) scale(1) } to { transform: translate(60px, -40px) scale(1.1) } }
+@keyframes dots { 0%,100% { opacity: .25 } 50% { opacity: 1 } }
+.ln { display: block; overflow: hidden; padding-bottom: .1em; margin-bottom: -.1em; }
+.ln > span { display: inline-block; transform: translateY(110%); animation: up .8s cubic-bezier(.22,1,.36,1) both; }
+.light { animation: drift 18s linear both; }
+.lbl { position: absolute; left: 84px; font-family: 'JetBrains Mono'; font-size: 30px; letter-spacing: .14em; }
+
+/* phone + chat */
+.phone { position: absolute; left: 50%; margin-left: -260px; width: 520px; height: 1000px; border-radius: 74px; background: #0D0D12; padding: 22px; box-shadow: 0 0 0 4px #2A2A35, 0 80px 140px -40px rgba(0,0,0,.8); }
+.phone .scr { position: relative; width: 476px; height: 956px; border-radius: 54px; background: #ECE5DA; overflow: hidden; font-family: 'Inter Tight'; }
+.phone .notch { position: absolute; left: 50%; top: 14px; width: 130px; height: 36px; margin-left: -65px; border-radius: 20px; background: #0D0D12; z-index: 5; }
+.phone .head { height: 150px; padding: 72px 26px 0; display: flex; align-items: center; gap: 16px; background: #1F2C33; color: #fff; }
+.phone .head i { width: 54px; height: 54px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #F7A8C4, #D94F86); flex-shrink: 0; }
+.phone .head b { font-size: 26px; display: block; }
+.phone .head small { font-size: 19px; color: rgba(255,255,255,.6); }
+.chat { padding: 26px 22px; display: flex; flex-direction: column; gap: 16px; }
+.b { max-width: 360px; padding: 16px 20px 12px; border-radius: 22px; font-size: 25px; line-height: 1.3; color: #111B21; box-shadow: 0 2px 2px rgba(0,0,0,.06); opacity: 0; animation: msg .45s cubic-bezier(.22,1,.36,1) both; }
+.b em { display: block; text-align: right; font-style: normal; font-size: 17px; color: rgba(17,27,33,.45); margin-top: 6px; }
+.b.in { background: #fff; align-self: flex-start; border-top-left-radius: 6px; }
+.b.out { background: #D9FDD3; align-self: flex-end; border-top-right-radius: 6px; }
+.b.bot { border: 3px solid #6D4AFF; }
+.b.bot strong { display: block; font-size: 17px; letter-spacing: .08em; color: #6D4AFF; margin-bottom: 4px; }
+.day { align-self: center; padding: 8px 18px; border-radius: 12px; background: rgba(255,255,255,.8); font-size: 18px; font-weight: 600; color: #54656F; opacity: 0; animation: msg .4s both; }
+.typing { align-self: flex-start; padding: 18px 24px; border-radius: 22px; background: #fff; font-size: 30px; letter-spacing: 4px; opacity: 0; }
+.typing span { animation: dots 1s infinite; }
+.tag { position: absolute; display: inline-flex; align-items: center; padding: 18px 30px; border-radius: 99px; background: #FF3D8B; color: #fff; font-size: 38px; font-weight: 700; letter-spacing: -.01em; box-shadow: 0 20px 50px -20px rgba(255,61,139,.7); opacity: 0; animation: pop .45s cubic-bezier(.22,1,.36,1) both; z-index: 6; }
+.tag.good { background: #6D4AFF; box-shadow: 0 20px 50px -20px rgba(109,74,255,.8); }
+.step { display: flex; gap: 28px; align-items: center; font-size: 50px; font-weight: 600; letter-spacing: -.02em; opacity: 0; animation: rise .55s cubic-bezier(.22,1,.36,1) both; }
+.step span { flex-shrink: 0; width: 84px; height: 84px; border-radius: 50%; background: #0D0D12; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 40px; }
+.step small { display: block; font-size: 34px; font-weight: 500; color: var(--muted); margin-top: 6px; letter-spacing: -.01em; }
+
+/* checkout */
+.phone .head.site { background: #fff; color: #0D0D12; border-bottom: 2px solid #E6E3DC; height: 140px; padding-top: 66px; }
+.phone .head.site i { background: radial-gradient(circle at 35% 35%, #F7D9A8, #D9893A); }
+.phone .head.site small { color: #8A8A96; }
+.scr.form { background: #FAFAF8; }
+.sig { position: absolute; right: 40px; top: 22px; font-size: 18px; font-weight: 700; color: #0D0D12; z-index: 6; display: flex; gap: 3px; align-items: flex-end; }
+.sig i { width: 6px; border-radius: 2px; background: #CFCBC2; }
+.sig i.on { background: #0D0D12; }
+.item { margin: 28px 24px 0; padding: 22px; border-radius: 22px; background: #fff; border: 2px solid #E6E3DC; display: flex; gap: 18px; align-items: center; }
+.item .ph { width: 96px; height: 96px; border-radius: 18px; background: linear-gradient(160deg, #FBE3C4, #E9A86B); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 48px; }
+.item b { display: block; font-size: 25px; color: #0D0D12; }
+.item small { font-size: 19px; color: #8A8A96; }
+.row { margin: 0 24px; padding: 18px 4px; display: flex; justify-content: space-between; font-size: 22px; color: #62626F; border-bottom: 2px solid #EEEBE4; }
+.row.tot { font-size: 28px; font-weight: 700; color: #0D0D12; border: 0; }
+.pay { position: relative; margin: 30px 24px 0; height: 96px; border-radius: 99px; background: #0D0D12; color: #fff; font-size: 30px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 16px; }
+.pay.lock { background: #CFCBC2; color: #4A4A55; }
+.spin { width: 34px; height: 34px; border-radius: 50%; border: 5px solid rgba(74,74,85,.25); border-top-color: #4A4A55; animation: rot .8s linear infinite; }
+@keyframes rot { to { transform: rotate(360deg) } }
+.tap { position: absolute; left: 50%; top: 50%; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%; border: 6px solid #FF3D8B; opacity: 0; animation: ripple .7s ease-out both; }
+@keyframes ripple { 0% { opacity: 1; transform: scale(.3) } 100% { opacity: 0; transform: scale(2.2) } }
+.note { position: absolute; left: 14px; right: 14px; padding: 18px 22px; border-radius: 26px; background: rgba(255,255,255,.96); box-shadow: 0 14px 30px -12px rgba(0,0,0,.35); display: flex; gap: 16px; align-items: center; font-size: 21px; color: #111; opacity: 0; animation: msg .4s cubic-bezier(.22,1,.36,1) both; z-index: 7; }
+.note i { width: 50px; height: 50px; border-radius: 14px; background: #1F5FBF; flex-shrink: 0; }
+.note b { display: block; font-size: 20px; color: #111; }
+.ok { margin: 26px 24px 0; padding: 24px; border-radius: 22px; background: #E6F6EC; border: 2px solid #9AD3AE; font-size: 23px; color: #1F6B3B; font-weight: 600; text-align: center; opacity: 0; animation: msg .4s both; }
+</style></head>
+<body><div class="v">
+
+<!-- A: hook 0-3.4s (fully visible on frame 0) -->
+<section class="scene dark" data-in="0" data-out="3.4">
+  <div class="light" style="width:1100px;height:1100px;left:-200px;top:900px;opacity:.55"></div>
+  <h1 style="position:absolute;left:84px;top:340px;font-size:150px;font-weight:600;letter-spacing:-.05em;line-height:.98;color:#fff">
+    <span class="ln"><span style="animation:none;transform:none">3 taps</span></span>
+    <span class="ln"><span style="animation:none;transform:none">on Pay.</span></span>
+  </h1>
+  <h2 style="position:absolute;left:84px;top:700px;font-size:124px;font-weight:600;letter-spacing:-.045em;line-height:1;color:#fff;max-width:920px">
+    <span class="ln"><span style="animation:none;transform:none">Charged</span></span>
+    <span class="ln" style="padding-bottom:.18em"><span style="animation:none;transform:none" class="serif nova">3 times.</span></span>
+  </h2>
+  <div style="position:absolute;left:84px;right:84px;top:1180px;display:flex;justify-content:center;gap:50px;align-items:center">
+    <div style="width:340px;padding:40px 0;border-radius:40px;background:#1E1E27;border:3px solid #2A2A35;text-align:center">
+      <div style="font-family:'JetBrains Mono';font-size:26px;letter-spacing:.14em;color:rgba(255,255,255,.5)">CAKES ORDERED</div>
+      <div style="font-size:96px;font-weight:700;letter-spacing:-.04em;color:#fff;margin-top:6px">1</div>
+    </div>
+    <div style="font-size:80px;color:rgba(255,255,255,.4)">&rarr;</div>
+    <div style="width:340px;padding:40px 0;border-radius:40px;background:#FF3D8B;text-align:center">
+      <div style="font-family:'JetBrains Mono';font-size:26px;letter-spacing:.14em;color:rgba(255,255,255,.75)">CHARGES</div>
+      <div style="font-size:96px;font-weight:700;letter-spacing:-.04em;color:#fff;margin-top:6px">3</div>
+    </div>
+  </div>
+  <p style="position:absolute;left:0;right:0;top:1580px;text-align:center;font-size:48px;color:rgba(255,255,255,.7);animation: rise .5s 2s cubic-bezier(.22,1,.36,1) both">Your button never said &ldquo;got it&rdquo;.</p>
+</section>
+
+<!-- B: the triple tap 3.2-7.6s -->
+<section class="scene dark" data-in="3.2" data-out="7.6">
+  <div class="light" style="width:1100px;height:1100px;left:-300px;top:300px;opacity:.6"></div>
+  <div class="lbl" style="top:150px;color:rgba(255,255,255,.55)">YOUR CHECKOUT, 1 BAR OF SIGNAL</div>
+  <div class="phone" style="top:260px">
+    <div class="scr form">
+      <div class="notch"></div>
+      <div class="sig"><i class="on" style="height:8px"></i><i style="height:12px"></i><i style="height:16px"></i><i style="height:20px"></i></div>
+      <div class="head site"><i></i><div><b>Crumb &amp; Co</b><small>Checkout</small></div></div>
+      <div class="item"><div class="ph">&#127874;</div><div><b>Birthday cake, 1kg</b><small>Pickup Saturday 11am</small></div></div>
+      <div class="row" style="margin-top:20px"><span>Subtotal</span><span>RM89.00</span></div>
+      <div class="row tot"><span>Total</span><span>RM89.00</span></div>
+      <div class="pay">Pay RM89
+        <div class="tap" style="animation-delay:3.8s"></div>
+        <div class="tap" style="animation-delay:4.4s"></div>
+        <div class="tap" style="animation-delay:5.0s"></div>
+      </div>
+      <p style="margin:18px 24px 0;text-align:center;font-size:19px;color:#8A8A96">No spinner. No grey button. Nothing.</p>
+      <div class="note" style="top:640px;animation-delay:5.6s"><i></i><div><b>Your bank</b>RM89.00 paid to Crumb &amp; Co</div></div>
+      <div class="note" style="top:740px;animation-delay:5.85s"><i></i><div><b>Your bank</b>RM89.00 paid to Crumb &amp; Co</div></div>
+      <div class="note" style="top:840px;animation-delay:6.1s"><i></i><div><b>Your bank</b>RM89.00 paid to Crumb &amp; Co</div></div>
+    </div>
+  </div>
+  <div class="tag" style="left:24px;top:760px;animation-delay:3.8s">tap 1</div>
+  <div class="tag" style="right:24px;top:660px;animation-delay:4.4s">tap 2</div>
+  <div class="tag" style="right:24px;top:860px;animation-delay:5.0s">tap 3</div>
+  <h2 style="position:absolute;left:84px;right:84px;top:1360px;font-size:84px;font-weight:600;letter-spacing:-.045em;line-height:1;color:#fff;text-align:center">
+    <span class="ln"><span style="animation-delay:6.3s">3 orders. 3 charges.</span></span>
+    <span class="ln" style="padding-bottom:.2em"><span style="animation-delay:6.5s" class="serif nova">2 refunds by hand.</span></span>
+  </h2>
+</section>
+
+<!-- C: fixed checkout 7.4-11.8s -->
+<section class="scene paper" data-in="7.4" data-out="11.8">
+  <div class="grid-bg" style="opacity:.8"></div>
+  <div class="light" style="width:1200px;height:1200px;right:-420px;bottom:-200px"></div>
+  <div class="lbl" style="top:150px;color:var(--muted)">SAME CHECKOUT, FIXED</div>
+  <div class="phone" style="top:260px">
+    <div class="scr form">
+      <div class="notch"></div>
+      <div class="sig"><i class="on" style="height:8px"></i><i style="height:12px"></i><i style="height:16px"></i><i style="height:20px"></i></div>
+      <div class="head site"><i></i><div><b>Crumb &amp; Co</b><small>Checkout</small></div></div>
+      <div class="item"><div class="ph">&#127874;</div><div><b>Birthday cake, 1kg</b><small>Pickup Saturday 11am</small></div></div>
+      <div class="row" style="margin-top:20px"><span>Subtotal</span><span>RM89.00</span></div>
+      <div class="row tot"><span>Total</span><span>RM89.00</span></div>
+      <div class="pay lock"><div class="spin"></div>Processing</div>
+      <p style="margin:18px 24px 0;text-align:center;font-size:19px;color:#8A8A96">Order #CC-1042 &middot; please don&rsquo;t close this page</p>
+      <div class="ok" style="animation-delay:9.4s">&#10003; Paid once. Order #CC-1042 confirmed.</div>
+    </div>
+  </div>
+  <div class="tag good" style="right:24px;top:700px;animation-delay:8.0s">button locked</div>
+  <div class="tag good" style="left:24px;top:1000px;animation-delay:9.6s">1 order, 1 charge</div>
+  <h2 style="position:absolute;left:84px;right:84px;top:1370px;font-size:84px;font-weight:600;letter-spacing:-.045em;line-height:1;text-align:center">
+    <span class="ln"><span style="animation-delay:10.2s">Tap it 10 times.</span></span>
+    <span class="ln" style="padding-bottom:.22em"><span style="animation-delay:10.4s" class="serif nova">She still pays once.</span></span>
+  </h2>
+</section>
+
+<!-- D: fix 11.6-15s -->
+<section class="scene paper" data-in="11.6" data-out="15">
+  <div class="grid-bg" style="opacity:.8"></div>
+  <div class="light" style="width:1200px;height:1200px;left:-420px;bottom:-200px"></div>
+  <h2 style="position:absolute;left:84px;top:240px;font-size:112px;font-weight:600;letter-spacing:-.05em;line-height:.98">
+    <span class="ln"><span style="animation-delay:11.9s">Fix it in</span></span>
+    <span class="ln" style="padding-bottom:.18em"><span style="animation-delay:12.05s" class="serif nova">an afternoon.</span></span>
+  </h2>
+  <div style="position:absolute;left:84px;right:84px;top:640px;display:flex;flex-direction:column;gap:80px">
+    <div class="step" style="animation-delay:12.3s"><span>1</span><div>Lock the button on tap<small>disable it the moment it&rsquo;s pressed</small></div></div>
+    <div class="step" style="animation-delay:12.8s"><span>2</span><div>Say &ldquo;Processing&rdquo;<small>a spinner, so they know it heard</small></div></div>
+    <div class="step" style="animation-delay:13.3s"><span>3</span><div>Order ID before payment<small>server ignores repeats of it</small></div></div>
+    <div class="step" style="animation-delay:13.8s"><span>4</span><div>Test on slow 3G<small>not on the office wifi</small></div></div>
+  </div>
+</section>
+
+<!-- E: CTA 15-18s -->
+<section class="scene paper" data-in="14.8" data-out="99">
+  <div class="grid-bg" style="opacity:.7"></div>
+  <div class="light" style="width:1300px;height:1300px;left:-120px;top:420px"></div>
+  <h2 style="position:absolute;left:84px;top:480px;font-size:140px;font-weight:600;letter-spacing:-.05em;line-height:.96">
+    <span class="ln"><span style="animation-delay:15.1s">1 tap.</span></span>
+    <span class="ln"><span style="animation-delay:15.25s" class="serif nova">1 order.</span></span>
+    <span class="ln" style="padding-bottom:.18em"><span style="animation-delay:15.4s" class="serif nova">1 charge.</span></span>
+  </h2>
+  <div style="position:absolute;left:84px;top:1130px;display:flex;flex-direction:column;gap:32px;animation: rise .7s 15.8s cubic-bezier(.22,1,.36,1) both">
+    <span style="align-self:flex-start;padding:30px 52px;border-radius:99px;background:#0D0D12;color:#fff;font-size:46px;font-weight:600">Tap yours 3 times. Comment.</span>
+    <span style="font-size:40px;font-weight:600">Online stores<br>RM8,000&ndash;20,000 &middot; harnova.my</span>
+  </div>
+  <div class="brand" style="position:absolute;left:84px;bottom:150px;font-size:40px">
+    <svg width="56" height="56" viewBox="0 0 40 40"><defs><linearGradient id="a" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FF3D8B"/><stop offset=".48" stop-color="#6D4AFF"/><stop offset="1" stop-color="#22B8E6"/></linearGradient></defs><path d="M20 1 C21.8 12.5 27.5 18.2 39 20 C27.5 21.8 21.8 27.5 20 39 C18.2 27.5 12.5 21.8 1 20 C12.5 18.2 18.2 12.5 20 1 Z" fill="url(#a)"/><circle cx="20" cy="20" r="2.6" fill="#fff"/></svg>
+    HARNOVA
+  </div>
+</section>
+
+</div></body></html>
