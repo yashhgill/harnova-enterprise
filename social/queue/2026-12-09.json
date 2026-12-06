@@ -1,0 +1,9 @@
+{
+  "approved": false,
+  "type": "image",
+  "media": [
+    "social/2026-12-09-meme-three-squares/1.jpg"
+  ],
+  "caption": "365 days on GitHub and your graph still has only 3 squares 🫥\n\nApril. an assignment's due at 11:59pm, so you squeeze 14 commits into 2 hours. September's worse: the whole FYP goes up at 3am with messages like \"fix\", \"fix again\" and \"pls work\". then it's quiet until December, when a recruiter asks for your GitHub link and you suddenly remember what your profile looks like. oof.\n\nthe code wasn't bad. the graph just says you only open your editor when something's due tonight.\n\nwhat actually fills it in:\n1. commit every time 1 thing works, not once at the end\n2. write messages a stranger gets, like \"add login validation\" instead of \"update\"\n3. push before you close the laptop, every night\n4. keep 1 tiny side project going on weekends, 20 minutes counts\n5. pin your 3 best repos so nobody's staring at the empty months\n\nyou don't need a fully green year. 2 or 3 squares a week already looks like someone who builds things.\n\nif your FYP keeps turning into 3am sprints, our semester mentoring is weekly sessions from proposal to demo day, RM1,200 to RM2,000. you write the code, we keep you on track. harnova.my\n\ncomment how many squares you got this year 👇\n\n#computerscience #programming #github #csstudents #harnova",
+  "slug": "meme-three-squares"
+}
