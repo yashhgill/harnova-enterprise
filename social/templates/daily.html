@@ -1644,4 +1644,48 @@ h2 .serif { font-size: 1.07em; letter-spacing: -.015em; }
     <div class="foot"><div class="brand"><svg class="star" viewBox="0 0 40 40"><defs><linearGradient id="a44" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FF3D8B"/><stop offset=".48" stop-color="#6D4AFF"/><stop offset="1" stop-color="#22B8E6"/></linearGradient></defs><path d="M20 1 C21.8 12.5 27.5 18.2 39 20 C27.5 21.8 21.8 27.5 20 39 C18.2 27.5 12.5 21.8 1 20 C12.5 18.2 18.2 12.5 20 1 Z" fill="url(#a44)"/></svg>HARNOVA</div><span class="muted">how many squares you got? 👇</span></div>
   </div>
 </section>
+<!-- T: invoices from a free Gmail address get flagged -->
+<style>
+.ib { flex-shrink: 0; margin-top: 40px; background: #fff; border-radius: 30px; box-shadow: 0 20px 50px -30px rgba(13,13,18,.45); overflow: hidden; }
+.ib .bar { display: flex; justify-content: space-between; align-items: center; padding: 18px 32px; background: #0D0D12; color: #fff; font-size: 24px; font-weight: 650; }
+.ib .bar span { font-family: 'JetBrains Mono'; font-weight: 400; font-size: 21px; color: rgba(255,255,255,.55); }
+.ib .r { display: grid; grid-template-columns: 1fr auto; gap: 4px 20px; padding: 20px 32px; border-bottom: 2px dashed rgba(13,13,18,.14); align-items: center; }
+.ib .r:last-child { border-bottom: 0; }
+.ib .fr { font-family: 'JetBrains Mono'; font-size: 22px; color: var(--muted); }
+.ib .sb { grid-column: 1; font-size: 32px; font-weight: 650; letter-spacing: -.02em; line-height: 1.15; }
+.ib .tg { grid-row: span 2; grid-column: 2; font-family: 'Unbounded'; font-weight: 700; font-size: 17px; letter-spacing: .1em; text-transform: uppercase; padding: 10px 16px; border-radius: 999px; color: #fff; background: #E3307A; }
+.ib .tg.g { background: #62626F; }
+.vs { flex-shrink: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 22px; }
+.vs .c { border-radius: 26px; padding: 24px 26px; }
+.vs .c.bad { background: #FFF0F6; box-shadow: 0 0 0 3px #FF3D8B inset; }
+.vs .c.ok { background: #0D0D12; color: #fff; position: relative; overflow: hidden; }
+.vs .c.ok::before { content: ""; position: absolute; width: 360px; height: 360px; right: -180px; top: -200px; border-radius: 50%; filter: blur(70px); background: conic-gradient(from 210deg, rgba(255,61,139,.45), rgba(124,92,255,.5), rgba(34,184,230,.35), rgba(255,61,139,.45)); }
+.vs .k { position: relative; font-family: 'Unbounded'; font-weight: 700; font-size: 17px; letter-spacing: .12em; text-transform: uppercase; color: #E3307A; }
+.vs .ok .k { color: #7DE3A8; }
+.vs .a { position: relative; font-family: 'JetBrains Mono'; font-size: 22px; margin-top: 14px; word-break: break-all; line-height: 1.35; }
+.vs .n { position: relative; font-size: 26px; font-weight: 600; line-height: 1.25; margin-top: 14px; letter-spacing: -.01em; }
+.vs .ch { position: relative; display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+.vs .ch b { font-family: 'JetBrains Mono'; font-size: 19px; font-weight: 700; padding: 7px 12px; border-radius: 10px; background: rgba(125,227,168,.16); color: #7DE3A8; }
+.vs .bad .ch b { background: rgba(227,48,122,.1); color: #E3307A; }
+</style>
+<section class="slide paper" id="d45">
+  <div class="grid-bg" style="opacity:.5"></div>
+  <div class="light" style="width:950px;height:950px;right:-420px;top:-460px;opacity:.6"></div>
+  <div class="pad">
+    <div class="muted" style="font-size:30px;font-weight:600">small business owners, before your next invoice</div>
+    <h2 style="font-size:76px;margin-top:16px">3 invoices sent from Gmail<br>and your client still<br><span class="serif nova">thinks it’s a scam.</span></h2>
+    <div class="ib">
+      <div class="bar">their finance inbox <span>accounts@client</span></div>
+      <div class="r"><div class="fr">yourshop.official2019@gmail.com</div><div class="tg">spam</div><div class="sb">Invoice #0042</div></div>
+      <div class="r"><div class="fr">yourshop.official2019@gmail.com</div><div class="tg g">unread</div><div class="sb">RE: Invoice #0042 (resend)</div></div>
+      <div class="r"><div class="fr">yourshop.official2019@gmail.com</div><div class="tg">flagged</div><div class="sb">URGENT pls pay invoice #0042</div></div>
+    </div>
+    <div class="vs">
+      <div class="c bad"><div class="k">✗ looks fake</div><div class="a">yourshop.official<br>2019@gmail.com</div><div class="n">free, and anyone can make one just like it</div><div class="ch"><b>no domain</b><b>easy to fake</b></div></div>
+      <div class="c ok"><div class="k">✓ looks real</div><div class="a">hello@<br>yourshop.com</div><div class="n">your own domain, backed by 3 DNS records</div><div class="ch"><b>SPF ✓</b><b>DKIM ✓</b><b>DMARC ✓</b></div></div>
+    </div>
+    <div class="lc" style="margin-top:auto;margin-bottom:30px">your work is real.<br>make your email look it.<div class="stamp">GET A DOMAIN.</div></div>
+    <div class="foot"><div class="brand"><svg class="star" viewBox="0 0 40 40"><defs><linearGradient id="a45" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FF3D8B"/><stop offset=".48" stop-color="#6D4AFF"/><stop offset="1" stop-color="#22B8E6"/></linearGradient></defs><path d="M20 1 C21.8 12.5 27.5 18.2 39 20 C27.5 21.8 21.8 27.5 20 39 C18.2 27.5 12.5 21.8 1 20 C12.5 18.2 18.2 12.5 20 1 Z" fill="url(#a45)"/></svg>HARNOVA</div><span class="muted">save this for your next invoice 👇</span></div>
+  </div>
+</section>
 </body></html>

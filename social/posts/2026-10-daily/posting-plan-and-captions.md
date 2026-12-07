@@ -592,3 +592,25 @@ it's linked on harnova.my.
 share this with the friend who has an interview this month 👇
 
 #csstudent #computerscience #interviewtips #techcareers #harnova
+
+## 10 Dec: Tip, 3 invoices sent from Gmail and your client still thinks it's a scam (day45-tip-gmail-invoice.png)
+3 invoices sent from Gmail and your client still thinks it's a scam 📧
+
+you finally landed the big one. a proper company, a proper purchase order, RM4,800 for the job. you send the invoice from yourshop.official2019@gmail.com, the same address you've used since the shop was a stall. a week later, nothing. you send it again. then a 3rd time. then their finance lady calls: "sorry, is this really you? our system flagged it, and we've been warned about fake invoices from Gmail accounts."
+
+she's not being rude. finance teams get fake invoices every week, and a free address that anyone could have made in 2 minutes looks exactly like one of them.
+
+the fix takes an afternoon:
+1. buy a domain that matches your business name, even if you don't have a website yet
+2. make an address on it, like hello@yourshop.com. Google Workspace, Microsoft 365 or your host's email all work
+3. ask whoever sets it up to add SPF, DKIM and DMARC. they're 3 DNS records that prove the mail is really from you, and without them you'll often land in spam
+4. put the same business name on the invoice, the email and the bank account
+5. keep the old Gmail forwarding to the new one for a few months so nobody gets lost
+
+and tell every client once, in writing, that your bank details never change by email. that one line protects them as much as you.
+
+if you're setting up a domain anyway, our business websites start from RM2,500 one-off, and you own the code and every account. no lock-in. harnova.my
+
+save this for the next invoice you send 👇
+
+#smallbusiness #smallbusinessowner #entrepreneur #businesstips #harnova
