@@ -1,0 +1,9 @@
+{
+  "approved": false,
+  "type": "image",
+  "media": [
+    "social/2026-12-11-showcase-build-index-html/1.jpg"
+  ],
+  "caption": "1 index.html on your desktop and your customers still can't open it 📎\n\nyou asked ChatGPT for a website for your bakery. 5 minutes later it handed you a wall of code, you pasted it into Notepad, saved it as index.html and double-clicked. it opened. menu, prices, a big pink Order button. it looked better than your Facebook page.\n\nso you sent it to your first customer on WhatsApp. she replied with a screenshot of her phone asking which app opens a .html file. your cousin said \"just put it on GitHub Pages\". you watched half a video about DNS and closed the laptop.\n\nthat file is a website. it's just not online yet. it lives on 1 laptop, with no link, no padlock and no address anyone can type.\n\nthat gap is why we built HarNova Build. you sign in with Google, paste the HTML or React your AI wrote, and it's checked, deployed to the edge and live on yourbusiness.harnova.my with SSL. no GitHub, no terminal, no DNS. if you don't have code yet, there's an AI builder right there. RM300 keeps it live for 30 days, paid by DuitNow QR and switched on the same day.\n\nit's at build.harnova.my\n\nshare this with the friend whose website is still a file on their desktop 👇\n\n#smallbusiness #entrepreneur #aitools #webdesign #harnova",
+  "slug": "showcase-build-index-html"
+}

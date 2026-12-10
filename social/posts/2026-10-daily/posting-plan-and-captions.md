@@ -614,3 +614,20 @@ if you're setting up a domain anyway, our business websites start from RM2,500 o
 save this for the next invoice you send 👇
 
 #smallbusiness #smallbusinessowner #entrepreneur #businesstips #harnova
+
+## 11 Dec: Showcase, 1 index.html on your desktop and your customers still can't open it (day46-showcase-build-index-html.png)
+1 index.html on your desktop and your customers still can't open it 📎
+
+you asked ChatGPT for a website for your bakery. 5 minutes later it handed you a wall of code, you pasted it into Notepad, saved it as index.html and double-clicked. it opened. menu, prices, a big pink Order button. it looked better than your Facebook page.
+
+so you sent it to your first customer on WhatsApp. she replied with a screenshot of her phone asking which app opens a .html file. your cousin said "just put it on GitHub Pages". you watched half a video about DNS and closed the laptop.
+
+that file is a website. it's just not online yet. it lives on 1 laptop, with no link, no padlock and no address anyone can type.
+
+that gap is why we built HarNova Build. you sign in with Google, paste the HTML or React your AI wrote, and it's checked, deployed to the edge and live on yourbusiness.harnova.my with SSL. no GitHub, no terminal, no DNS. if you don't have code yet, there's an AI builder right there. RM300 keeps it live for 30 days, paid by DuitNow QR and switched on the same day.
+
+it's at build.harnova.my
+
+share this with the friend whose website is still a file on their desktop 👇
+
+#smallbusiness #entrepreneur #aitools #webdesign #harnova
