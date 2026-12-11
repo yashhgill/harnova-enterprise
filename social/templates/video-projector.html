@@ -1,0 +1,185 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="nova.css">
+<style>
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0D0D12; }
+.v { position: absolute; inset: 0; }
+.scene { position: absolute; inset: 0; opacity: 0; overflow: hidden; }
+@keyframes up { from { transform: translateY(110%) } to { transform: translateY(0) } }
+@keyframes rise { from { opacity: 0; transform: translateY(80px) } to { opacity: 1; transform: none } }
+@keyframes pop { 0% { opacity: 0; transform: scale(.6) } 70% { opacity: 1; transform: scale(1.06) } 100% { opacity: 1; transform: scale(1) } }
+@keyframes drift { from { transform: translate(-60px, 40px) scale(1) } to { transform: translate(60px, -40px) scale(1.1) } }
+@keyframes beam { 0%,100% { opacity: .5 } 50% { opacity: .75 } }
+@keyframes flick { 0%,100% { opacity: 1 } 47% { opacity: 1 } 50% { opacity: .82 } 53% { opacity: 1 } }
+.ln { display: block; overflow: hidden; padding-bottom: .1em; margin-bottom: -.1em; }
+.ln > span { display: inline-block; transform: translateY(110%); animation: up .8s cubic-bezier(.22,1,.36,1) both; }
+.light { animation: drift 18s linear both; }
+.lbl { position: absolute; left: 84px; font-family: 'JetBrains Mono'; font-size: 30px; letter-spacing: .14em; }
+.tag { position: absolute; display: inline-flex; align-items: center; padding: 18px 30px; border-radius: 99px; background: #FF3D8B; color: #fff; font-size: 38px; font-weight: 700; letter-spacing: -.01em; box-shadow: 0 20px 50px -20px rgba(255,61,139,.7); opacity: 0; animation: pop .45s cubic-bezier(.22,1,.36,1) both; z-index: 6; }
+.tag.good { background: #6D4AFF; box-shadow: 0 20px 50px -20px rgba(109,74,255,.8); }
+.step { display: flex; gap: 28px; align-items: center; font-size: 50px; font-weight: 600; letter-spacing: -.02em; opacity: 0; animation: rise .55s cubic-bezier(.22,1,.36,1) both; }
+.step span { flex-shrink: 0; width: 84px; height: 84px; border-radius: 50%; background: #0D0D12; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 40px; }
+.step small { display: block; font-size: 34px; font-weight: 500; color: var(--muted); margin-top: 6px; letter-spacing: -.01em; }
+
+/* laptop */
+.laptop { position: absolute; left: 50%; margin-left: -470px; width: 940px; }
+.laptop .lid { padding: 20px; border-radius: 30px 30px 0 0; background: #1B1B22; box-shadow: 0 0 0 3px #2E2E39; }
+.laptop .base { height: 34px; margin: 0 -50px; border-radius: 0 0 40px 40px; background: linear-gradient(#C9C7C0, #9C9A94); }
+.laptop .base::after { content: ''; display: block; width: 180px; height: 12px; margin: 0 auto; border-radius: 0 0 14px 14px; background: #7F7D78; }
+.view { position: relative; overflow: hidden; background: #fff; }
+
+/* dashboard, designed at 1600x900 then scaled */
+.dash { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; transform-origin: 0 0; font-family: 'Inter Tight'; color: #0D0D12; background: #F6F5F1; display: flex; }
+.dash .side { width: 280px; background: #12121A; color: #fff; padding: 40px 30px; display: flex; flex-direction: column; gap: 22px; font-size: 26px; }
+.dash .side b { font-size: 30px; margin-bottom: 26px; }
+.dash .side span { color: rgba(255,255,255,.55); }
+.dash .side span.on { color: #fff; font-weight: 600; }
+.dash .main { flex: 1; padding: 40px 44px; }
+.dash .top { display: flex; align-items: center; gap: 14px; }
+.dash .top h3 { font-size: 40px; letter-spacing: -.02em; margin-right: auto; }
+.dash .btn { padding: 16px 26px; border-radius: 14px; font-size: 24px; font-weight: 600; background: #fff; border: 2px solid #DEDBD3; white-space: nowrap; }
+.dash .btn.pri { background: #6D4AFF; color: #fff; border-color: #6D4AFF; }
+.dash .cards { display: flex; gap: 22px; margin-top: 34px; }
+.dash .card { flex: 1; padding: 26px; border-radius: 20px; background: #fff; border: 2px solid #E6E3DC; }
+.dash .card small { font-size: 22px; color: #A9A7A0; }
+.dash .card div { font-size: 54px; font-weight: 700; letter-spacing: -.03em; margin-top: 6px; }
+.dash table { width: 100%; margin-top: 30px; border-collapse: collapse; background: #fff; border-radius: 20px; overflow: hidden; font-size: 23px; }
+.dash th { text-align: left; padding: 18px 22px; background: #EFEDE7; color: #B3B1AA; font-weight: 600; }
+.dash td { padding: 18px 22px; border-top: 2px solid #F0EEE8; color: #4A4A55; }
+.dash .pill { padding: 6px 14px; border-radius: 99px; font-size: 20px; font-weight: 600; }
+.p1 { background: #FFE3EE; color: #C2185B; } .p2 { background: #FFF2D6; color: #A86A00; } .p3 { background: #E2F5E8; color: #1F6B3B; }
+
+/* projector */
+.screen { position: absolute; left: 50%; margin-left: -450px; width: 900px; height: 675px; transform: perspective(1400px) rotateX(4deg); transform-origin: 50% 0; box-shadow: 0 40px 90px -20px rgba(0,0,0,.7); }
+.screen .view { width: 900px; height: 675px; filter: contrast(.55) brightness(1.22) saturate(.55) blur(.6px); animation: flick 2.2s infinite; }
+.screen::before { content: ''; position: absolute; left: -30px; right: -30px; top: -34px; height: 34px; border-radius: 10px; background: #2A2A35; }
+.beamc { position: absolute; left: 50%; margin-left: -450px; width: 900px; height: 360px; background: linear-gradient(to top, rgba(255,255,240,.18), rgba(255,255,240,0)); clip-path: polygon(46% 100%, 54% 100%, 100% 0, 0 0); animation: beam 3s infinite; }
+.proj { position: absolute; left: 50%; margin-left: -110px; width: 220px; height: 90px; border-radius: 22px; background: #D7D5CE; box-shadow: inset 0 -10px 0 #B9B7B0; }
+.proj::after { content: ''; position: absolute; left: 80px; top: 18px; width: 60px; height: 60px; border-radius: 50%; background: radial-gradient(circle, #FFFDE8 0 30%, #55555F 34% 60%, #2A2A35 64%); }
+.scroll { position: absolute; left: 0; right: 0; bottom: 0; height: 22px; background: #E4E2DC; }
+.scroll i { position: absolute; left: 4px; top: 4px; width: 62%; height: 14px; border-radius: 9px; background: #A9A7A0; }
+.edge { position: absolute; right: 0; top: 0; bottom: 22px; width: 10px; background: repeating-linear-gradient(#FF3D8B 0 18px, transparent 18px 32px); opacity: 0; animation: pop .4s both; }
+</style></head>
+<body><div class="v">
+
+<template id="dash">
+  <div class="dash">
+    <div class="side"><b>HostelFix</b><span class="on">Complaints</span><span>Rooms</span><span>Staff</span><span>Reports</span><span>Settings</span></div>
+    <div class="main">
+      <div class="top"><h3>All complaints</h3><span class="btn">Filter</span><span class="btn">Sort</span><span class="btn">Assign</span><span class="btn" style="margin-left:24px">Export</span><span class="btn">Delete</span><span class="btn pri">Save</span></div>
+      <div class="cards"><div class="card"><small>Open</small><div>18</div></div><div class="card"><small>In progress</small><div>7</div></div><div class="card"><small>Fixed this week</small><div>12</div></div><div class="card"><small>Avg. fix time</small><div>2.4d</div></div></div>
+      <table>
+        <tr><th>Room</th><th>Issue</th><th>Reported</th><th>Priority</th><th>Assigned to</th></tr>
+        <tr><td>B-204</td><td>Ceiling fan not working</td><td>Mon, 9:12am</td><td><span class="pill p1">High</span></td><td>Encik Rahim</td></tr>
+        <tr><td>A-118</td><td>Leaking bathroom tap</td><td>Mon, 2:40pm</td><td><span class="pill p2">Medium</span></td><td>Encik Rahim</td></tr>
+        <tr><td>C-310</td><td>Wifi down in corridor</td><td>Tue, 8:05am</td><td><span class="pill p1">High</span></td><td>IT office</td></tr>
+        <tr><td>B-122</td><td>Broken wardrobe hinge</td><td>Tue, 4:51pm</td><td><span class="pill p3">Low</span></td><td>Unassigned</td></tr>
+      </table>
+    </div>
+  </div>
+</template>
+
+<!-- A: hook 0-3.4s (fully visible on frame 0) -->
+<section class="scene dark" data-in="0" data-out="3.4">
+  <div class="light" style="width:1100px;height:1100px;left:-200px;top:900px;opacity:.55"></div>
+  <h1 style="position:absolute;left:84px;top:300px;font-size:150px;font-weight:600;letter-spacing:-.05em;line-height:.98;color:#fff">
+    <span class="ln"><span style="animation:none;transform:none">1 old</span></span>
+    <span class="ln"><span style="animation:none;transform:none">projector.</span></span>
+  </h1>
+  <h2 style="position:absolute;left:84px;top:660px;font-size:124px;font-weight:600;letter-spacing:-.045em;line-height:1;color:#fff;max-width:920px">
+    <span class="ln"><span style="animation:none;transform:none">Half your</span></span>
+    <span class="ln" style="padding-bottom:.18em"><span style="animation:none;transform:none" class="serif nova">buttons, gone.</span></span>
+  </h2>
+  <div style="position:absolute;left:84px;right:84px;top:1150px;display:flex;justify-content:center;gap:50px;align-items:center">
+    <div style="width:340px;padding:40px 0;border-radius:40px;background:#1E1E27;border:3px solid #2A2A35;text-align:center">
+      <div style="font-family:'JetBrains Mono';font-size:26px;letter-spacing:.14em;color:rgba(255,255,255,.5)">ON YOUR LAPTOP</div>
+      <div style="font-size:96px;font-weight:700;letter-spacing:-.04em;color:#fff;margin-top:6px">6</div>
+    </div>
+    <div style="font-size:80px;color:rgba(255,255,255,.4)">&rarr;</div>
+    <div style="width:340px;padding:40px 0;border-radius:40px;background:#FF3D8B;text-align:center">
+      <div style="font-family:'JetBrains Mono';font-size:26px;letter-spacing:.14em;color:rgba(255,255,255,.75)">ON DEMO DAY</div>
+      <div style="font-size:96px;font-weight:700;letter-spacing:-.04em;color:#fff;margin-top:6px">3</div>
+    </div>
+  </div>
+  <p style="position:absolute;left:0;right:0;top:1560px;text-align:center;font-size:48px;color:rgba(255,255,255,.7);animation: rise .5s 2s cubic-bezier(.22,1,.36,1) both">Same code. Different screen.</p>
+</section>
+
+<!-- B: laptop 3.2-7s -->
+<section class="scene paper" data-in="3.2" data-out="7">
+  <div class="grid-bg" style="opacity:.8"></div>
+  <div class="light" style="width:1200px;height:1200px;right:-420px;bottom:-200px"></div>
+  <div class="lbl" style="top:280px;color:var(--muted)">YOUR LAPTOP, THE NIGHT BEFORE</div>
+  <div class="laptop" style="top:420px">
+    <div class="lid"><div class="view" style="width:900px;height:506px"><div class="slot" data-scale=".5625"></div></div></div>
+    <div class="base"></div>
+  </div>
+  <div class="tag good" style="right:40px;top:360px;animation-delay:3.9s">all 6 buttons</div>
+  <div class="tag good" style="left:40px;top:920px;animation-delay:4.5s">looks perfect</div>
+  <h2 style="position:absolute;left:84px;right:84px;top:1240px;font-size:88px;font-weight:600;letter-spacing:-.045em;line-height:1;text-align:center">
+    <span class="ln"><span style="animation-delay:5.0s">Tested it 20 times.</span></span>
+    <span class="ln" style="padding-bottom:.22em"><span style="animation-delay:5.2s" class="serif nova">On 1 screen.</span></span>
+  </h2>
+</section>
+
+<!-- C: projector 6.8-11.8s -->
+<section class="scene dark" data-in="6.8" data-out="11.8">
+  <div class="light" style="width:1100px;height:1100px;left:-300px;top:300px;opacity:.35"></div>
+  <div class="lbl" style="top:150px;color:rgba(255,255,255,.55)">THE LAB PROJECTOR, DEMO DAY</div>
+  <div class="screen" style="top:290px">
+    <div class="view"><div class="slot" data-scale=".77"></div><div class="scroll"><i></i></div></div>
+    <div class="edge" style="animation-delay:7.8s"></div>
+  </div>
+  <div class="beamc" style="top:965px"></div>
+  <div class="proj" style="top:1300px"></div>
+  <div class="tag" style="right:30px;top:250px;animation-delay:7.8s">Save: off the edge</div>
+  <div class="tag" style="left:50px;top:1040px;animation-delay:8.5s">grey text: invisible</div>
+  <div class="tag" style="right:50px;top:1040px;animation-delay:9.2s">sideways scrolling</div>
+  <h2 style="position:absolute;left:84px;right:84px;top:1460px;font-size:84px;font-weight:600;letter-spacing:-.045em;line-height:1;color:#fff;text-align:center">
+    <span class="ln"><span style="animation-delay:9.8s">3 lecturers watching.</span></span>
+    <span class="ln" style="padding-bottom:.2em"><span style="animation-delay:10.0s" class="serif nova">Where&rsquo;s Save?</span></span>
+  </h2>
+</section>
+
+<!-- D: fix 11.6-15s -->
+<section class="scene paper" data-in="11.6" data-out="15">
+  <div class="grid-bg" style="opacity:.8"></div>
+  <div class="light" style="width:1200px;height:1200px;left:-420px;bottom:-200px"></div>
+  <h2 style="position:absolute;left:84px;top:240px;font-size:112px;font-weight:600;letter-spacing:-.05em;line-height:.98">
+    <span class="ln"><span style="animation-delay:11.9s">Check it the</span></span>
+    <span class="ln" style="padding-bottom:.18em"><span style="animation-delay:12.05s" class="serif nova">week before.</span></span>
+  </h2>
+  <div style="position:absolute;left:84px;right:84px;top:640px;display:flex;flex-direction:column;gap:80px">
+    <div class="step" style="animation-delay:12.3s"><span>1</span><div>Test at 1024&times;768<small>dev tools, every single page</small></div></div>
+    <div class="step" style="animation-delay:12.8s"><span>2</span><div>No fixed widths<small>let buttons wrap, not fall off</small></div></div>
+    <div class="step" style="animation-delay:13.3s"><span>3</span><div>Dark text, strong contrast<small>projectors wash out pale grey</small></div></div>
+    <div class="step" style="animation-delay:13.8s"><span>4</span><div>Plug into the real one<small>a day early, with your adapter</small></div></div>
+  </div>
+</section>
+
+<!-- E: CTA 15-18s -->
+<section class="scene paper" data-in="14.8" data-out="99">
+  <div class="grid-bg" style="opacity:.7"></div>
+  <div class="light" style="width:1300px;height:1300px;left:-120px;top:420px"></div>
+  <h2 style="position:absolute;left:84px;top:480px;font-size:140px;font-weight:600;letter-spacing:-.05em;line-height:.96">
+    <span class="ln"><span style="animation-delay:15.1s">Every screen.</span></span>
+    <span class="ln"><span style="animation-delay:15.25s" class="serif nova">Every button.</span></span>
+    <span class="ln" style="padding-bottom:.18em"><span style="animation-delay:15.4s" class="serif nova">No surprises.</span></span>
+  </h2>
+  <div style="position:absolute;left:84px;top:1130px;display:flex;flex-direction:column;gap:32px;animation: rise .7s 15.8s cubic-bezier(.22,1,.36,1) both">
+    <span style="align-self:flex-start;padding:30px 52px;border-radius:99px;background:#0D0D12;color:#fff;font-size:46px;font-weight:600">Send this to your FYP group.</span>
+    <span style="font-size:40px;font-weight:600">Demo &amp; viva prep<br>RM200 &middot; harnova.my</span>
+  </div>
+  <div class="brand" style="position:absolute;left:84px;bottom:150px;font-size:40px">
+    <svg width="56" height="56" viewBox="0 0 40 40"><defs><linearGradient id="a" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FF3D8B"/><stop offset=".48" stop-color="#6D4AFF"/><stop offset="1" stop-color="#22B8E6"/></linearGradient></defs><path d="M20 1 C21.8 12.5 27.5 18.2 39 20 C27.5 21.8 21.8 27.5 20 39 C18.2 27.5 12.5 21.8 1 20 C12.5 18.2 18.2 12.5 20 1 Z" fill="url(#a)"/><circle cx="20" cy="20" r="2.6" fill="#fff"/></svg>
+    HARNOVA
+  </div>
+</section>
+
+</div>
+<script>
+document.querySelectorAll('.slot').forEach(s => {
+  const d = document.getElementById('dash').content.firstElementChild.cloneNode(true)
+  d.style.transform = 'scale(' + s.dataset.scale + ')'
+  s.replaceWith(d)
+})
+</script>
+</body></html>

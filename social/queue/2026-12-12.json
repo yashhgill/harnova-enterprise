@@ -1,0 +1,9 @@
+{
+  "approved": false,
+  "type": "reel",
+  "media": [
+    "social/2026-12-12-reel-projector/1.mp4"
+  ],
+  "caption": "1 old projector and your dashboard still lost half its buttons 📽️\n\nthe night before, it looked perfect. 6 buttons across the top, a purple Save in the corner, 4 neat stat cards. you clicked through it 20 times on your laptop. you went to sleep feeling ready. big mistake.\n\nthen demo day. the lab projector is older than your batch and it shows your screen at a smaller size. half the top bar is gone. Save is somewhere past the right edge. the pale grey text you picked because it looked clean is now just a faint smudge on the wall. you start scrolling sideways in front of 3 lecturers and someone at the back asks if you can zoom in.\n\nyour code didn't change overnight. the screen did. that's it, that's the whole bug.\n\nthe week before your demo:\n1. open dev tools and set the window to 1024×768. click through every page, not just the home screen\n2. drop the fixed widths. let the buttons wrap onto a new line instead of falling off the edge\n3. use dark text with strong contrast. projectors wash out pale grey and thin fonts\n4. plug into the actual projector a day early, and bring your own HDMI adapter\n5. keep a short screen recording on a USB stick, just in case\n\nif you want a run-through before the real thing, our demo and viva prep is RM200. a mock presentation with tough questions, so you walk in knowing your system inside out. harnova.my\n\nshare this with your FYP group before demo week 👇\n\n#finalyearproject #csstudent #computerscience #webdevelopment #harnova",
+  "slug": "reel-projector"
+}

@@ -1,0 +1,20 @@
+1 old projector and your dashboard still lost half its buttons 📽️
+
+the night before, it looked perfect. 6 buttons across the top, a purple Save in the corner, 4 neat stat cards. you clicked through it 20 times on your laptop. you went to sleep feeling ready. big mistake.
+
+then demo day. the lab projector is older than your batch and it shows your screen at a smaller size. half the top bar is gone. Save is somewhere past the right edge. the pale grey text you picked because it looked clean is now just a faint smudge on the wall. you start scrolling sideways in front of 3 lecturers and someone at the back asks if you can zoom in.
+
+your code didn't change overnight. the screen did. that's it, that's the whole bug.
+
+the week before your demo:
+1. open dev tools and set the window to 1024×768. click through every page, not just the home screen
+2. drop the fixed widths. let the buttons wrap onto a new line instead of falling off the edge
+3. use dark text with strong contrast. projectors wash out pale grey and thin fonts
+4. plug into the actual projector a day early, and bring your own HDMI adapter
+5. keep a short screen recording on a USB stick, just in case
+
+if you want a run-through before the real thing, our demo and viva prep is RM200. a mock presentation with tough questions, so you walk in knowing your system inside out. harnova.my
+
+share this with your FYP group before demo week 👇
+
+#finalyearproject #csstudent #computerscience #webdevelopment #harnova
