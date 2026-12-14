@@ -1,0 +1,9 @@
+{
+  "approved": false,
+  "type": "image",
+  "media": [
+    "social/2026-12-15-tip-link-preview/1.jpg"
+  ],
+  "caption": "1 link on WhatsApp and your preview still says React App 🔗\n\nyou finally put the shop online. you paste the link into the customer group, 214 people, and hit send. WhatsApp thinks for a second and builds the preview: a grey box, no picture, and the title \"React App\" in bold. no description. just your domain sitting under it, looking like something a bot made at 4am.\n\n2 people react with 👍. 1 auntie asks if it's safe to click. nobody orders.\n\nthe site is fine. the preview just never got told what to say. a lot of starter templates ship with a placeholder title like \"React App\" or \"Vite + React\", and WhatsApp doesn't run your JavaScript when it reads the link. it only reads the plain index.html.\n\n5 lines fix it:\n1. a real title, like \"Mira's Cakes · Melaka\"\n2. og:title, the bold line in the preview\n3. og:description, 1 short sentence about what you sell\n4. og:image, a 1200×630 picture with the full https link, and keep the file small\n5. a favicon, so the browser tab isn't a blank page\n\nput them in index.html itself, not in a React component. then send the link to yourself first. if it's still showing the old preview, add ?v=2 to the end and try again.\n\nif you want it done properly, our business websites include mobile-first pages and basic SEO, from RM2,500 one-off and yours to keep. harnova.my\n\nsave this for the next time you share your link 👇\n\n#webdevelopment #smallbusiness #reactjs #csstudent #harnova",
+  "slug": "tip-link-preview"
+}
