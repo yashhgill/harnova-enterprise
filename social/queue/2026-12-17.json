@@ -1,0 +1,9 @@
+{
+  "approved": false,
+  "type": "image",
+  "media": [
+    "social/2026-12-17-meme-search-history/1.jpg"
+  ],
+  "caption": "214 Google searches and you still can't center a div 🫠\n\nif your browser made you a year in review, this would be it. top spot goes to the div, obviously. you've centered one before. you've centered dozens. and every single time it's 3am, you've got 11 tabs open, and you're typing the same 5 words like you've never met CSS in your life.\n\nnumber 5 hurts the most. you only searched how to exit vim once, because that terminal is still open.\n\nnobody remembers this stuff btw. people with 10 years of experience look up for loops too. the trick is to stop looking up the same thing 214 times. so here are this year's top answers in 1 place:\n\n1. center a div: put display: grid and place-items: center on the parent, and give the parent a height\n2. undo your last commit but keep the work: git reset --soft HEAD~1, as long as you haven't pushed it yet\n3. undefined is not a function: log the thing right before you call it. it's usually a typo or a missing import\n4. exit vim: press Esc, type :q! and hit Enter. it throws away unsaved changes, so use :wq if you want to keep them\n\npaste them into a notes file and add 1 line each time you Google something twice. by next December that file knows you better than your lecturer does.\n\ncomment the thing you searched most this year 👇\n\n#computerscience #programming #webdevelopment #codinglife #harnova",
+  "slug": "meme-search-history"
+}
