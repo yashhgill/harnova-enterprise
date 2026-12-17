@@ -1,0 +1,9 @@
+{
+  "approved": false,
+  "type": "image",
+  "media": [
+    "social/2026-12-18-showcase-medilink-ask-once/1.jpg"
+  ],
+  "caption": "4 counters, 1 fever, and nobody wrote your name down 🏥\n\nFriday, 10:02am. you're at 38.9°C, holding number 47 on a tiny piece of paper. the front desk asks for your name and IC. at 10:31 the nurse asks your name, then what's wrong. fever. the doctor looks up and says \"so, what's wrong today?\" still fever. 11:40, the pharmacy window slides open: \"sorry, your name again?\"\n\nat this point you're the one carrying the information around the building. you, the sick person.\n\nand it's not because the staff don't care. they're flat out. the front desk has a book, the doctor has a folder, the pharmacy has its own list, and none of those 3 things talk to each other.\n\nthat's the bit we wanted to fix with MediLink. the camera reads your IC at registration, so nobody types it. an AI triage step suggests how urgent you are. the queue moves live between the counter and the doctor's room, and the pharmacy's stock is tied to the prescription. it won 2nd place at HIK@M 2026, which we're still pretty happy about.\n\nMediLink is a research platform. if you run a clinic and want something you can use now, that's HarnovaCare, RM99 a month per clinic. it's on harnova.my\n\ncomment how many times your last clinic asked your name 👇\n\n#healthtech #malaysia #klinik #uxdesign #harnova",
+  "slug": "showcase-medilink-ask-once"
+}

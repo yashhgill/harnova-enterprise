@@ -1906,4 +1906,52 @@ h2 .serif { font-size: 1.07em; letter-spacing: -.015em; }
     <div class="foot"><div class="brand"><svg class="star" viewBox="0 0 40 40"><defs><linearGradient id="a50" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FF3D8B"/><stop offset=".48" stop-color="#6D4AFF"/><stop offset="1" stop-color="#22B8E6"/></linearGradient></defs><path d="M20 1 C21.8 12.5 27.5 18.2 39 20 C27.5 21.8 21.8 27.5 20 39 C18.2 27.5 12.5 21.8 1 20 C12.5 18.2 18.2 12.5 20 1 Z" fill="url(#a50)"/></svg>HARNOVA</div><span class="muted">what was your #1 search? 👇</span></div>
   </div>
 </section>
+<!-- S: MediLink, 4 counters ask the same thing -->
+<style>
+.vl { flex-shrink: 0; margin-top: 32px; background: #fff; border-radius: 30px; padding: 8px 34px; box-shadow: 0 20px 50px -30px rgba(13,13,18,.45); }
+.vl .r { display: grid; grid-template-columns: 92px 1fr auto; gap: 0 24px; align-items: center; padding: 10px 0; border-bottom: 2px dashed rgba(13,13,18,.13); }
+.vl .r:last-child { border-bottom: 0; }
+.vl .t { font-family: 'JetBrains Mono'; font-size: 27px; color: var(--muted); }
+.vl b { display: block; font-size: 33px; font-weight: 650; letter-spacing: -.02em; line-height: 1.15; }
+.vl small { display: block; font-size: 24px; color: var(--muted); margin-top: 4px; }
+.vl .a { font-family: 'Instrument Serif'; font-style: italic; font-size: 42px; line-height: 1; color: #E3307A; text-align: right; }
+.ml { flex-shrink: 0; position: relative; overflow: hidden; margin-top: 20px; background: #0D0D12; color: #fff; border-radius: 30px; padding: 24px 34px 26px; }
+.ml .glow { position: absolute; width: 620px; height: 620px; right: -260px; top: -380px; border-radius: 50%; filter: blur(80px); background: conic-gradient(from 210deg, rgba(212,154,30,.5), rgba(255,61,139,.45), rgba(34,184,230,.45), rgba(212,154,30,.5)); }
+.ml .hd { position: relative; display: flex; align-items: center; gap: 18px; }
+.ml .hd img { width: 66px; height: 66px; border-radius: 18px; }
+.ml .n { font-size: 33px; font-weight: 700; letter-spacing: -.02em; }
+.ml .d { font-size: 24px; color: rgba(255,255,255,.72); margin-top: 2px; }
+.ml .aw51 { margin-left: auto; background: #fff; color: #0D0D12; font-size: 24px; font-weight: 700; letter-spacing: -.01em; border-radius: 999px; padding: 13px 24px; }
+.ml .ln { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 24px; }
+.ml .ln::before { content: ""; position: absolute; left: 22px; right: 180px; top: 20px; height: 4px; border-radius: 2px; background: var(--nova); }
+.ml .ln i { position: relative; display: block; width: 44px; height: 44px; border-radius: 50%; background: #fff; color: #0D0D12; font-style: normal; font-weight: 800; font-size: 24px; line-height: 44px; text-align: center; }
+.ml .ln b { display: block; font-size: 27px; font-weight: 650; letter-spacing: -.015em; line-height: 1.15; margin-top: 14px; }
+.ml .ln small { display: block; font-size: 23px; line-height: 1.2; color: rgba(255,255,255,.72); margin-top: 4px; }
+</style>
+<section class="slide paper" id="d51">
+  <div class="grid-bg" style="opacity:.5"></div>
+  <div class="light" style="width:950px;height:950px;right:-430px;top:-450px;opacity:.6"></div>
+  <div class="pad">
+    <div class="muted" style="font-size:30px;font-weight:600">something we built, for anyone who’s ever been sick</div>
+    <h2 style="font-size:80px;margin-top:16px">4 counters, 1 fever,<br>and nobody wrote<br><span class="serif nova">your name down.</span></h2>
+    <div class="vl">
+      <div class="r"><span class="t">10:02</span><div><b>“name and IC?”</b><small>front desk</small></div><span class="a">Aina.</span></div>
+      <div class="r"><span class="t">10:31</span><div><b>“name? what’s wrong today?”</b><small>nurse</small></div><span class="a">Aina. fever.</span></div>
+      <div class="r"><span class="t">11:15</span><div><b>“so, what’s wrong today?”</b><small>doctor</small></div><span class="a">still fever.</span></div>
+      <div class="r"><span class="t">11:40</span><div><b>“sorry, your name again?”</b><small>pharmacy</small></div><span class="a">guess.</span></div>
+    </div>
+    <div class="ml">
+      <div class="glow"></div>
+      <div class="hd"><img src="../../public/icons/medilink.png"><div><div class="n">MediLink</div><div class="d">1 record, start to finish</div></div><div class="aw51">2nd place, HIK@M 2026</div></div>
+      <div class="ln">
+        <div><i>1</i><b>scan the IC</b><small>camera reads it</small></div>
+        <div><i>2</i><b>AI triage</b><small>suggests urgency</small></div>
+        <div><i>3</i><b>live queue</b><small>desk to doctor</small></div>
+        <div><i>4</i><b>pharmacy</b><small>stock linked</small></div>
+      </div>
+    </div>
+    <div class="lc" style="margin-top:auto;margin-bottom:30px;font-size:36px">you’re the patient,<br>not the filing system.<div class="stamp">ASK ONCE.</div></div>
+    <div class="foot"><div class="brand"><svg class="star" viewBox="0 0 40 40"><defs><linearGradient id="a51" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FF3D8B"/><stop offset=".48" stop-color="#6D4AFF"/><stop offset="1" stop-color="#22B8E6"/></linearGradient></defs><path d="M20 1 C21.8 12.5 27.5 18.2 39 20 C27.5 21.8 21.8 27.5 20 39 C18.2 27.5 12.5 21.8 1 20 C12.5 18.2 18.2 12.5 20 1 Z" fill="url(#a51)"/></svg>HARNOVA</div><span class="muted">how many times did yours ask? 👇</span></div>
+  </div>
+</section>
 </body></html>
