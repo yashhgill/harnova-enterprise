@@ -1,0 +1,9 @@
+{
+  "approved": false,
+  "type": "reel",
+  "media": [
+    "social/2026-12-20-reel-wrong-day/1.mp4"
+  ],
+  "caption": "1 Christmas dinner booked and your app still saved the wrong day 🎄\n\nshe opened your booking page, tapped Thursday 24 December, 7pm, table for 8, saw the word \"confirmed\" and told her whole family it's sorted.\n\nyour kitchen screen says Wednesday the 23rd.\n\nso on Wednesday you cooked for 8 people who never came. rude. then it's Thursday, 7pm, you're completely full, and they all walk in. grandma too.\n\nnobody typed anything wrong. her phone turned \"24 December\" into midnight where she lives, then 1 line of code, toISOString(), changed that to London time. if she's in Malaysia that's 8 hours back, so midnight on the 24th became 4pm on the 23rd. your app kept the date and threw away the rest.\n\nit breaks the other way too. if you're in New York, new Date(\"2026-12-24\") shows up as the 23rd.\n\nhere's how you fix it:\n1. a day is just a day. take \"2026-12-24\" straight from the date picker and don't convert it\n2. use a DATE column for it, not a timestamp\n3. for the time, save the venue's time zone as well, because 7pm means 7pm at your door\n4. set your laptop to Los Angeles, then Auckland, and make a test booking in each. if the day moves, you've found it\n\nif you'd rather we build it, our booking systems run RM6,000 to RM15,000 and take 3 to 6 weeks. harnova.my\n\nshare this with whoever built your booking page 👇\n\n#webdevelopment #javascript #smallbusiness #csstudent #harnova",
+  "slug": "reel-wrong-day"
+}
