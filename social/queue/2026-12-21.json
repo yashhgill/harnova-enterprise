@@ -1,0 +1,9 @@
+{
+  "approved": false,
+  "type": "image",
+  "media": [
+    "social/2026-12-21-tip-qr-expired/1.jpg"
+  ],
+  "caption": "500 flyers printed and your QR code already expired 🪦\n\ngrand opening, Saturday, 10am. you made the flyer yourself, made a QR code on the first free site on Google, scanned it once, it worked, off to the printer. 500 copies. you even paid extra for the thick paper.\n\n2 weeks later a customer at the door holds up her phone. \"it says this code is inactive?\" yeah. the free trial ended on day 14 and the site wants a monthly fee to switch your menu back on.\n\nhere's what happened. that site gave you a dynamic code. it doesn't hold your link, it holds theirs, and theirs forwards people to you for as long as they feel like it. a static code has your own address baked into the squares. no account, no trial, nothing to run out.\n\nso before you print:\n1. pick \"static\" in the generator. if it makes you sign up to download, go find another one\n2. point it at a page on your own domain, like the menu page on your site. when the menu changes you edit the page and the flyer still works\n3. scan it and read the address before you tap. if it isn't yours, don't print it\n4. dark squares on a light background, at least 2cm wide, with some empty space around it\n5. print 1 copy. try it on an iPhone and an Android. then print the other 499\n\nand type the address in small letters underneath, for the uncle who doesn't scan things.\n\nthe bottom code in the picture is a static one btw, it opens harnova.my. no page of your own to point at yet? our business websites start from RM2,500, one-off, and they're yours to keep.\n\nsave this for the next time you print something 👇\n\n#smallbusiness #smallbusinessowner #marketingtips #entrepreneur #harnova",
+  "slug": "tip-qr-expired"
+}
