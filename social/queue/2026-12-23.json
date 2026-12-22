@@ -1,0 +1,9 @@
+{
+  "approved": false,
+  "type": "image",
+  "media": [
+    "social/2026-12-23-showcase-ai-planter-holiday/1.jpg"
+  ],
+  "caption": "7 days away for Christmas and your plants already gave up 🥀\n\nyou watered everything the night before. a proper soak, plus an extra splash for the fussy one. then you closed every window, locked the door and felt very responsible about it.\n\nday 3, the flat's an oven. day 5, the air's so dry the leaves start curling, and nobody's around to open a window or switch the fan on. you find out on the 1st. brown. crunchy. it used to be your favourite.\n\nrip.\n\nhonestly the plants just needed someone to notice 2 numbers.\n\nso we built a greenhouse that does. an ESP32-S3 reads temperature and humidity all day and all night and streams them to a FastAPI backend. when things drift, relays switch the pump and fan on by themselves. then AI turns those readings into growing advice in plain English or Bahasa Malaysia, on an app that installs on any phone.\n\nit's called AI Planter. it took 1st place at Program SULAM, FTMK UTeM.\n\ncomment who's watering yours this week 👇\n\n#iot #esp32 #plantsofinstagram #computerscience #harnova",
+  "slug": "showcase-ai-planter-holiday"
+}
