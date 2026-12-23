@@ -1,0 +1,9 @@
+{
+  "approved": false,
+  "type": "reel",
+  "media": [
+    "social/2026-12-24-reel-quick-fix/1.mp4"
+  ],
+  "caption": "1 quick fix at 6pm and your shop is still down 🎁\n\nChristmas Eve, 5:58pm. the boss wants the banner to say \"Last-minute gifts!\" before everyone logs off. it's 1 line. you change it, push straight to main, see the green tick and close the laptop. dinner's at 7.\n\nat 6:02pm the checkout page goes blank. nobody notices, because nobody opened the site. your phone is face down next to the rendang. at 11:47pm a customer DMs you: \"is your site down?\" yes. for 6 hours. on the busiest gift night of the year.\n\nthe change wasn't really the problem. it went live for everyone 3 minutes later, on a night when nobody was watching.\n\nso before you log off tonight:\n1. no pushes after 4pm before a holiday. it can wait for Monday\n2. push to a branch first, open the preview link, then merge\n3. find your rollback button now, while you're calm. most hosts keep your last working deploy and let you switch back to it\n4. after every deploy, open the site on your phone and go all the way to checkout\n\nand if it does break at 11pm, roll back first. find the bug tomorrow.\n\nif you'd rather someone else watch it, our maintenance & hosting plans are RM150–500 a month and cover updates, backups, fixes and small changes. harnova.my\n\nshare this with whoever deploys at your place 👇\n\n#webdevelopment #programmerhumor #smallbusiness #csstudent #harnova",
+  "slug": "reel-quick-fix"
+}
