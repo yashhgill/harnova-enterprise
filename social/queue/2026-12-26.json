@@ -1,0 +1,9 @@
+{
+  "approved": false,
+  "type": "image",
+  "media": [
+    "social/2026-12-26-meme-commit-fix/1.jpg"
+  ],
+  "caption": "312 commits this year and your git log still says fix 41 times 🫠\n\nit's March. the login page breaks. you open the history to see what changed, and this is what past you left behind: fix. fix again. final. final final. pls work. asdf. fix.\n\nwhich fix? no idea. so you open every single one of them, one by one, reading diffs from 9 months ago like they were written by a stranger who really hated you. ouch.\n\nnobody writes good messages at 2am btw. the code finally works, you're exhausted, so you type 3 letters and push before it changes its mind. but in group projects, internship repos and anything a client pays for, someone reads this list. usually it's you, 6 months later, with no memory of any of it.\n\nit takes about 10 extra seconds:\n1. say what changed, not that you changed something. \"fix login redirect after session expires\" instead of \"fix\"\n2. write it like an order to the codebase. \"add\", \"remove\", \"update\". short, around 50 characters\n3. 1 commit, 1 change. if the message needs the word \"and\", it's probably 2 commits\n4. typo in the last message and haven't pushed yet? git commit --amend -m \"the real message\" rewrites it\n5. curious how bad it is? git log --oneline | grep -ci fix counts every commit with \"fix\" in it\n\nno need to go back and rewrite the whole year. just start with the next one.\n\ncomment the worst commit message you've ever pushed 👇\n\n#computerscience #programming #git #csstudent #harnova",
+  "slug": "meme-commit-fix"
+}
