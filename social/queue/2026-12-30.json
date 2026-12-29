@@ -1,0 +1,9 @@
+{
+  "approved": false,
+  "type": "image",
+  "media": [
+    "social/2026-12-30-meme-side-projects/1.jpg"
+  ],
+  "caption": "14 side projects this year and your portfolio still has 0 links 🚧\n\nJanuary you: \"this is the year I ship.\" a todo app, but better. then an AI study buddy. then uber for laundry, which had a README with the word MVP in it and 3 exclamation marks.\n\nevery one of them got to about 70%. the login worked, the homepage looked nice on your laptop, and then finals happened, or a new idea showed up at 1am looking way more fun.\n\nnow it's 30 December. internship applications open next month, the form asks for \"links to your projects\", and the only thing you can paste is your GitHub profile. a recruiter clicks it, sees 14 repos that say \"updated in March\", and closes the tab. ouch.\n\nit's not a skill problem btw. it's a finishing problem, and it's normal. but 1 live link beats 14 almost-done repos every single time.\n\nso this week, before the new ideas show up:\n1. pick 1. the one you could explain in 30 seconds, not the coolest one\n2. cut it down to 1 thing that works start to finish. no login, no settings page, no dark mode\n3. put it online today. Vercel, Netlify, Cloudflare Pages and GitHub Pages all have free plans for small projects\n4. write a README with the live link at the very top, 1 screenshot and 3 lines on what it does\n5. pin it on your GitHub profile and archive the ones you're honestly never going back to\n\nthe other 13 aren't wasted. you learned something from every one of them. they just don't need to be in the window.\n\ncomment how many unfinished repos you've got 👇\n\n#computerscience #csstudent #webdevelopment #programming #harnova",
+  "slug": "meme-side-projects"
+}
